@@ -47,5 +47,3 @@ mypy_path = "src"
 explicit_package_bases = true
 # 练习骨架的方法体只有 docstring，不报"缺少 return"；写了实现的照常检查
 disable_error_code = ["empty-body"]
-# link_list.py 还没写完，写完把这行删掉
-exclude = ["src/data_structures/linear/link_list\\.py$"]

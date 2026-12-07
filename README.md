@@ -42,7 +42,6 @@ docs/
 | | 双端队列 Deque | `linear/deque.py` | 接口已定，待实现 |
 | | 无序列表 UnorderedList | `linear/unordered_list.py` | 接口已定，待实现 |
 | | 有序列表 OrderedList | `linear/ordered_list.py` | 接口已定，待实现 |
-| | 链表（草稿） | `linear/link_list.py` | 草稿 |
 | 散列（第 5 章） | 散列表 HashTable | `hashing/hash_table.py` | 接口已定，待实现 |
 | 树（第 6 章） | 二叉树 BinaryTree | `tree/binary_tree.py` | 接口已定，待实现 |
 | | 二叉堆 BinaryHeap | `tree/binary_heap.py` | 接口已定，待实现 |

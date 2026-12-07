@@ -7,5 +7,4 @@
 - ``deque``：双端队列 Deque，两端都能进出
 - ``unordered_list``：无序列表 UnorderedList 和节点 Node，链表实现
 - ``ordered_list``：有序列表 OrderedList，元素始终有序
-- ``link_list``：链表草稿（编写中）
 """
