@@ -40,30 +40,36 @@ class Node[T]:
 
         :param initdata: 节点存的值
         """
+        self.data = initdata
+        self.next: Node[T] | None = None
 
     def getData(self) -> T:
         """返回节点存的值。
 
         :return: 节点的值
         """
+        return self.data
 
     def getNext(self) -> "Node[T] | None":
         """返回下一个节点。
 
         :return: 下一个节点，没有返回 None
         """
+        return self.next
 
     def setData(self, newdata: T) -> None:
         """修改节点存的值，不返回任何值。
 
         :param newdata: 新的值
         """
+        self.data = newdata
 
     def setNext(self, newnext: "Node[T] | None") -> None:
         """修改指向下一个节点的引用，不返回任何值。
 
         :param newnext: 新的下一个节点，None 表示这是最后一个
         """
+        self.next = newnext
 
 
 class UnorderedList[T]:
@@ -74,18 +80,30 @@ class UnorderedList[T]:
 
     def __init__(self) -> None:
         """创建一个空列表，头节点为 None。"""
+        self.head: Node[T] | None = None
 
     def add(self, item: T) -> None:
         """在列表头部添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
         """
+        new_node = Node(item)
+        new_node.next = self.head
+        self.head = new_node
 
     def append(self, item: T) -> None:
         """在列表末尾添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
         """
+        new_node = Node(item)
+        current = self.head
+        if current is None:
+            self.head = new_node
+            return
+        while current.next is not None:
+            current = current.next
+        current.next = new_node
 
     def insert(self, pos: int, item: T) -> None:
         """在下标 pos 处插入一个元素，原来 pos 及之后的元素往后移，不返回任何值。
@@ -108,6 +126,12 @@ class UnorderedList[T]:
         :param item: 要查找的元素
         :return: 布尔值，找到返回 True，否则返回 False
         """
+        current = self.head
+        while current is not None:
+            if current.data == item:
+                return True
+            current = current.next
+        return False
 
     def index(self, item: T) -> int:
         """返回第一个等于 item 的元素的下标。
@@ -116,6 +140,15 @@ class UnorderedList[T]:
         :return: 整数，下标从 0 开始
         :raises ValueError: 列表中没有 item 时
         """
+        current = self.head
+        cnt = 0
+        while current is not None:
+            if current.data == item:
+                return cnt
+            cnt += 1
+            current = current.next
+        # 空列表时循环一次都不执行，也会走到这里，所以不用单独判断
+        raise ValueError(f"{item!r} is not in list")
 
     def pop(self, pos: int | None = None) -> T:
         """移除并返回指定下标的元素，不传 pos 时移除最后一个。
@@ -126,13 +159,16 @@ class UnorderedList[T]:
         """
 
     def isEmpty(self) -> bool:
-        """检查列表是否为空。
-
-        :return: 布尔值，为空返回 True，否则返回 False
-        """
+        return self.head is None
 
     def size(self) -> int:
         """返回列表中元素的数目。
 
         :return: 整数，元素个数
         """
+        current = self.head
+        count = 0
+        while current is not None:
+            count += 1
+            current = current.next
+        return count

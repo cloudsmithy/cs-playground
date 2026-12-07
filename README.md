@@ -61,6 +61,7 @@ docs/
 - 拓展阅读：讲标准库或真实世界里的实现，并对比手写版本差在哪。一个数据结构一篇，路径和 `src/` 对应。
   - [栈 Stack](docs/further-reading/data_structures/linear/stack.md)：list 的动态数组实现；泛型 `class Stack[T]`
   - [队列 Queue](docs/further-reading/data_structures/linear/queue.md)：collections.deque 的分块链表实现
+  - [无序列表 UnorderedList](docs/further-reading/data_structures/linear/unordered_list.md)：找不到元素时怎么抛异常；`raise ValueError` 带不带信息；f-string 的 `!r`
 
 ## 上手
 
