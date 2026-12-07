@@ -1,7 +1,7 @@
 [project]
 name = "python-cs"
 version = "0.1.0"
-description = "用 Python 手写数据结构与算法"
+description = "用 Python 手写数据结构与常用算法题"
 readme = "README.md"
 authors = [
     { name = "cloudsmithy", email = "deep.work.max@gmail.com" }
@@ -15,6 +15,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -28,3 +29,23 @@ addopts = ["--import-mode=importlib"]
 
 [tool.uv]
 package = false
+
+[tool.ruff.lint]
+# flake8 的规则由 ruff 执行，不再单独装 flake8：
+# E/W = pycodestyle，F = pyflakes，C90 = mccabe（这三样就是 flake8 本体），
+# 另加 B = bugbear、I = isort、UP = pyupgrade
+select = ["E", "W", "F", "C90", "B", "I", "UP"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.mypy]
+# 类型检查：strict 要求所有函数的参数和返回值都有注解
+strict = true
+files = ["src", "tests"]
+mypy_path = "src"
+explicit_package_bases = true
+# 练习骨架的方法体只有 docstring，不报"缺少 return"；写了实现的照常检查
+disable_error_code = ["empty-body"]
+# link_list.py 还没写完，写完把这行删掉
+exclude = ["src/data_structures/link_list\\.py$"]
