@@ -1,7 +1,7 @@
 [project]
 name = "python-cs"
 version = "0.1.0"
-description = "用 Python 手写数据结构与常用算法题"
+description = "用 Python 手写数据结构与经典算法，按《Python数据结构与算法分析》的章节组织"
 readme = "README.md"
 authors = [
     { name = "cloudsmithy", email = "deep.work.max@gmail.com" }
@@ -48,4 +48,4 @@ explicit_package_bases = true
 # 练习骨架的方法体只有 docstring，不报"缺少 return"；写了实现的照常检查
 disable_error_code = ["empty-body"]
 # link_list.py 还没写完，写完把这行删掉
-exclude = ["src/data_structures/link_list\\.py$"]
+exclude = ["src/data_structures/linear/link_list\\.py$"]

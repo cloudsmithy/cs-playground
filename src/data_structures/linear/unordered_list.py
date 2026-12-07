@@ -1,0 +1,138 @@
+"""无序列表 UnorderedList：用链表实现的、元素没有大小顺序的列表。
+
+链表由节点（Node）串起来，每个节点存一个值和一个指向下一个节点的引用，
+最后一个节点的引用是 None。列表只需要记住第一个节点（head），
+从它出发就能一个一个走到所有节点。就像寻宝游戏里，
+每张纸条都写着下一张纸条藏在哪。
+
+和 Python 列表（连续数组）相比：
+
+- 在头部添加是 O(1)，不用整体挪动元素
+- 按下标访问、在末尾添加要从头走过去，O(n)；Python 列表是 O(1)
+- 每个节点要多存一个引用，更占内存
+
+抽象数据类型（ADT）定义的操作：
+
+- ``UnorderedList()``：创建一个空列表
+- ``add(item)``：在头部添加元素，不返回值
+- ``append(item)``：在末尾添加元素，不返回值
+- ``insert(pos, item)``：在下标 pos 处插入元素，不返回值
+- ``remove(item)``：删除第一个等于 item 的元素，不返回值
+- ``search(item)``：是否包含元素，返回布尔值
+- ``index(item)``：元素的下标，返回整数
+- ``pop()`` / ``pop(pos)``：移除并返回最后一个 / 指定下标的元素
+- ``isEmpty()``：列表是否为空，返回布尔值
+- ``size()``：元素个数，返回整数
+
+常见用途：实现栈和队列、LRU 缓存（配合哈希表）、多项式表示、
+需要频繁在头部插入删除的场景。
+"""
+
+
+class Node[T]:
+    """链表节点：存一个值，以及指向下一个节点的引用。
+
+    T 是值的类型，比如 Node[int]。
+    """
+
+    def __init__(self, initdata: T) -> None:
+        """创建一个节点，下一个节点为 None。
+
+        :param initdata: 节点存的值
+        """
+
+    def getData(self) -> T:
+        """返回节点存的值。
+
+        :return: 节点的值
+        """
+
+    def getNext(self) -> "Node[T] | None":
+        """返回下一个节点。
+
+        :return: 下一个节点，没有返回 None
+        """
+
+    def setData(self, newdata: T) -> None:
+        """修改节点存的值，不返回任何值。
+
+        :param newdata: 新的值
+        """
+
+    def setNext(self, newnext: "Node[T] | None") -> None:
+        """修改指向下一个节点的引用，不返回任何值。
+
+        :param newnext: 新的下一个节点，None 表示这是最后一个
+        """
+
+
+class UnorderedList[T]:
+    """无序列表：用链表把节点串起来，只记住头节点。
+
+    T 是元素类型，比如 UnorderedList[int]。
+    """
+
+    def __init__(self) -> None:
+        """创建一个空列表，头节点为 None。"""
+
+    def add(self, item: T) -> None:
+        """在列表头部添加一个元素，不返回任何值。
+
+        :param item: 要添加的元素
+        """
+
+    def append(self, item: T) -> None:
+        """在列表末尾添加一个元素，不返回任何值。
+
+        :param item: 要添加的元素
+        """
+
+    def insert(self, pos: int, item: T) -> None:
+        """在下标 pos 处插入一个元素，原来 pos 及之后的元素往后移，不返回任何值。
+
+        :param pos: 插入的位置，从 0 开始
+        :param item: 要插入的元素
+        :raises IndexError: pos 越界时
+        """
+
+    def remove(self, item: T) -> None:
+        """删除第一个等于 item 的元素，不返回任何值。
+
+        :param item: 要删除的元素
+        :raises ValueError: 列表中没有 item 时
+        """
+
+    def search(self, item: T) -> bool:
+        """检查列表中是否有等于 item 的元素。
+
+        :param item: 要查找的元素
+        :return: 布尔值，找到返回 True，否则返回 False
+        """
+
+    def index(self, item: T) -> int:
+        """返回第一个等于 item 的元素的下标。
+
+        :param item: 要查找的元素
+        :return: 整数，下标从 0 开始
+        :raises ValueError: 列表中没有 item 时
+        """
+
+    def pop(self, pos: int | None = None) -> T:
+        """移除并返回指定下标的元素，不传 pos 时移除最后一个。
+
+        :param pos: 要移除的元素下标，默认 None 表示最后一个
+        :return: 被移除的元素
+        :raises IndexError: 列表为空或下标越界时
+        """
+
+    def isEmpty(self) -> bool:
+        """检查列表是否为空。
+
+        :return: 布尔值，为空返回 True，否则返回 False
+        """
+
+    def size(self) -> int:
+        """返回列表中元素的数目。
+
+        :return: 整数，元素个数
+        """

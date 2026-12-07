@@ -15,10 +15,17 @@ build/
 .pytest_cache/
 # ruff 的检查缓存
 .ruff_cache/
+# mypy 的类型检查缓存
+.mypy_cache/
 # coverage 生成的覆盖率数据文件
 .coverage
 # coverage html 报告目录
 htmlcov/
+
+# ---------- 密钥 / 环境变量 ----------
+# 本地环境变量文件，可能有 token、密码，不入库
+.env
+.env.*
 
 # ---------- IDE / 本地配置 ----------
 # PyCharm / JetBrains 项目配置

@@ -4,13 +4,22 @@
 
 ## 项目
 
-用 Python 手写数据结构和常用算法题，用来学习。
+用 Python 手写数据结构和经典算法，再加上用户自己的练习题，用来学习。`data_structures` 和 `algorithms` 按书上章节分子包；`src/`、`tests/`、`docs/further-reading/` 的目录结构一一对应。
 
-- `src/data_structures/`：栈、队列、链表等，一个结构一个文件
-- `src/problems/`：算法题，每题一个文件，题解函数和题目同名
-- `tests/`：目录结构和 `src/` 对应，`tests/data_structures/test_stack.py` 测 `src/data_structures/stack.py`
+- `src/data_structures/`：数据结构，按书上章节分子包，一个结构一个文件：
+  - `linear/`：线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表
+  - `hashing/`：散列（第 5 章）：散列表
+  - `tree/`：树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树
+  - `graph/`：图（第 7 章）：图和顶点
+  - `comparable.py`：需要比大小的结构共用的泛型上界
+  - 新结构放进对应章节的子包，并在子包的 `__init__.py` 里登记；书上新章节就新建子包
+- `src/algorithms/`：书上的经典算法，按章节分子包，一个算法一个文件：`recursion/`（第 4 章）、`searching/`、`sorting/`（第 5 章）、`tree/`（第 6 章）、`graph/`（第 7 章）。算法用到的结构从 `data_structures` 导入，不在这里重新实现
+- `src/problems/`：用户自己加的练习题，每题一个文件，题解函数和题目同名。书上讲的标准算法放 `algorithms/`，不放这里
+- `tests/`：和 `src/` 一一对应，`tests/data_structures/linear/test_stack.py` 测 `src/data_structures/linear/stack.py`
+- `docs/`：
+  - `cheatsheet.md`：常用操作速查，新结构的操作表也加到这里
+  - `further-reading/`：拓展阅读，路径和 `src/` 对应，`src/data_structures/linear/stack.py` 对应 `docs/further-reading/data_structures/linear/stack.md`
 - Python 3.13，依赖和虚拟环境用 uv 管
-- `docs/further-reading/`：拓展阅读，一个数据结构一篇 Markdown，文件名和 `src/data_structures/` 里的模块同名（`stack.py` 对应 `stack.md`），讲标准库或真实世界里的实现，并对比本仓库手写的版本差在哪
 
 ## 常用命令
 
@@ -30,9 +39,10 @@ uv run pre-commit run --all-files  # 提交前全量跑一遍
 - 参考书是 Miller、Ranum 的《Python数据结构与算法分析》（原书 *Problem Solving with Algorithms and Data Structures using Python*）。数据结构的方法名、参数、返回值按书上的抽象数据类型（ADT）定义写，不自创变体。
 - 书上没有的，按公开资料里的通行做法（教科书、维基百科、Python 官方文档）。只用公开资料，不用任何不公开的代码或资料。
 - 数据结构自己实现。底层可以用 Python list，但不要拿 `collections.deque`、`queue`、`heapq` 这类现成结构顶替。
-- 类的 docstring 写清实现方式和各操作的时间复杂度。
+- 模块 docstring 介绍这个结构：是什么、打个比方、ADT 操作列表、常见用途。
+- 类的 docstring 写清实现方式和各操作的时间复杂度。骨架阶段还没有实现，只写这个 ADT 是什么，等实现写完再补实现方式和复杂度。
 
-书上第 3 章几个 ADT 的签名和返回值，写新结构时照这个格式对齐（`T` 是元素类型）：
+各 ADT 的签名和返回值（`T` 是元素类型，`K`、`V` 是键和值的类型）。写新结构时照这个格式对齐，完整的操作表见 `docs/cheatsheet.md`：
 
 | 结构 | 签名 | 返回 |
 |---|---|---|
@@ -41,14 +51,27 @@ uv run pre-commit run --all-files  # 提交前全量跑一遍
 | | `peek() -> T` | 栈顶元素，不移除 |
 | 队列 `Queue[T]` | `enqueue(item: T) -> None` | 无 |
 | | `dequeue() -> T` | 被移除的队头元素 |
+| 映射（`HashTable[K, V]`、`BinarySearchTree[K, V]`） | `put(key: K, val: V) -> None` | 无 |
+| | `get(key: K) -> V \| None` | 值；**键不存在返回 None**（书上的定义） |
+| 二叉树 `BinaryTree[T]` | `getLeftChild() -> BinaryTree[T] \| None` | 子树；**没有返回 None**（书上的定义） |
+| 图 `Graph[K]` | `addVertex(key: K) -> Vertex[K]` | **新建的顶点**（书上的定义） |
+| | `getVertex(vertKey: K) -> Vertex[K] \| None` | 顶点；**没有返回 None**（书上的定义） |
 | 通用 | `isEmpty() -> bool` | 是否为空 |
 | | `size() -> int` | 元素个数 |
 
-返回值的通用约定：
+返回值约定，按优先级从高到低：
 
-- 只改状态的操作返回 None，跟 `list.append` 一样；取出元素的操作返回那个元素，跟 `list.pop` 一样。
-- 不把内部的 list 直接返回出去。
-- 出错抛异常，空结构上 `pop` / `dequeue` / `peek` 抛 `IndexError`，不返回 None、-1 这类错误码。
+1. **书上 ADT 明确写了的，照书上来**，哪怕和下面的约定不一样。上表加粗的几处就是这种情况：「查不到」返回 None 是书上定义的正常结果，不算出错。
+2. **书上没写的，按 Python 内置类型的习惯**：
+   - 只改状态的操作返回 None，跟 `list.append` 一样；取出元素的操作返回那个元素，跟 `list.pop` 一样。
+   - 不把内部的 list、dict 直接返回出去，要返回就返回副本或新列表。
+3. **出错抛异常，不用返回值表示失败**。「出错」指操作做不下去：
+   - 空结构上取元素（`pop`、`dequeue`、`peek`、`delMin`、`findMin`、`removeFront` 等）抛 `IndexError`，跟 `list.pop` 一样。
+   - 删除不存在的键（`del t[key]`）抛 `KeyError`，跟 `dict` 一样。
+   - 删除或查找下标时元素不存在（`remove(item)`、`index(item)`，书上假设元素一定存在）抛 `ValueError`，跟 `list.remove`、`list.index` 一样。
+   - 不要为这些情况返回 None、-1、False 这类错误码。
+
+None 只在第 1 条「书上定义的查不到」时出现。拿不准某个情况算「查不到」还是「出错」，先问用户。
 
 ## 代码风格
 
@@ -63,6 +86,8 @@ uv run pre-commit run --all-files  # 提交前全量跑一遍
 - 变量能从赋值看出类型的不用写；看不出来的要写：空容器、先赋 None 以后再赋值的、`__init__` 里的实例属性，比如 `self.items: list[T] = []`、`popped: list[int] = []`。
 - 用 Python 3.13 的写法：`list[int]`、`dict[str, int]`、`X | None`，不用 `typing.List`、`Optional`。
 - 容器类用泛型，元素类型写成 `T`：`class Stack[T]:`、`def pop(self) -> T:`。什么都能放的地方用 `object`，不用 `Any`。
+- 唯一例外是 `comparable.py` 的 `__lt__(self, other: Any)`：int 的 `__lt__` 只接受 int，写成 `object` 的话 int 就不符合约束了。
+- 要比大小的结构（有序列表、二叉堆、二叉搜索树等）用 `Comparable` 当上界：`class OrderedList[T: Comparable]:`。
 - 类型检查用 mypy 的 strict 模式，配置在 `pyproject.toml`，pre-commit 里也会跑。方法体只有 docstring 的骨架不会报"缺少 return"，写了实现就照常检查。不要用 `# type: ignore` 糊过去，改代码。
 - 签名已经写了 `-> None`，就不用再写测试去测"返回 None"，mypy 会管。
 
@@ -109,11 +134,18 @@ uv run pre-commit run --all-files  # 提交前全量跑一遍
 这个仓库是用户自己练手用的，代码主要由用户写，agent 只搭架子。
 
 - 新数据结构：只写类、方法签名和 docstring（按上面 ADT 表格写清参数、返回值、异常），方法体只留 docstring，不加 `pass`（只有 docstring 的函数本身就合法）。实现由用户写。
-- 骨架阶段类的 docstring 只写这个 ADT 是什么；实现方式和时间复杂度等用户写完实现再补。
-- 测试也由用户写，不要替新结构生成测试文件。
+- 测试也由用户写。新结构可以建一个只有一行 docstring 的空测试文件占位（`"""Deque 的单元测试。"""`），但不要写测试用例。
+- 拓展阅读同理：可以建只有标题的空 md 占位，内容等用户要求再写。
 - `src/problems/` 里的习题用户自己加，agent 不出题、不写题解。
 - 用户明确说「帮我实现」「写测试」时才写实现和测试。
-- 拓展阅读放 `docs/further-reading/`：先讲实际实现，再用表格对比手写版本，最后给官方文档、源码等公开参考链接。
+
+## 拓展阅读怎么写
+
+- 一个数据结构（或算法）一篇，路径和 `src/` 对应。
+- 先讲标准库或真实世界里的实际实现，再用表格对比本仓库手写版本差在哪，最后给官方文档、源码等公开参考链接。
+- 涉及的 Python 知识点（比如泛型）可以单独成一节。
+- 文中的运行结果、报错信息要实际跑出来，不要凭印象写。
+- Markdown 里的 Python 代码块也会被 `ruff format` 格式化：注释写在代码上一行，不要写在行尾对齐。
 
 ## 做事范围
 

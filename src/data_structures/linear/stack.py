@@ -15,7 +15,7 @@
 常见用途：括号匹配、表达式求值（中缀转后缀）、撤销操作、深度优先搜索、
 函数调用栈。
 
-拓展阅读：``docs/further-reading/stack.md``
+拓展阅读：``docs/further-reading/data_structures/linear/stack.md``
 """
 
 

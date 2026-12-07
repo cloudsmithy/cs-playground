@@ -13,7 +13,7 @@
 
 常见用途：任务调度、打印队列、广度优先搜索、消息队列、模拟排队。
 
-拓展阅读：``docs/further-reading/queue.md``
+拓展阅读：``docs/further-reading/data_structures/linear/queue.md``
 """
 
 

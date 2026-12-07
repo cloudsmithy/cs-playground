@@ -2,7 +2,7 @@
 
 import pytest
 
-from data_structures.stack import Stack
+from data_structures.linear.stack import Stack
 
 
 @pytest.fixture
