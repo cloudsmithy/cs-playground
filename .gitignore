@@ -1,0 +1,29 @@
+# ---------- Python ----------
+# 字节码缓存目录
+__pycache__/
+# 编译产物：.pyc / .pyo / .pyd
+*.py[cod]
+# uv 创建的虚拟环境
+.venv/
+# 打包输出（uv build 生成的 wheel / sdist）
+dist/
+# 构建中间产物
+build/
+
+# ---------- 工具缓存 ----------
+# pytest 的缓存（记录上次失败的用例等）
+.pytest_cache/
+# ruff 的检查缓存
+.ruff_cache/
+# coverage 生成的覆盖率数据文件
+.coverage
+# coverage html 报告目录
+htmlcov/
+
+# ---------- IDE / 本地配置 ----------
+# PyCharm / JetBrains 项目配置
+.idea/
+# Claude Code 本地配置（settings.local.json 等，含个人权限设置，不入库）
+.claude/
+# macOS Finder 生成的元数据文件
+.DS_Store
