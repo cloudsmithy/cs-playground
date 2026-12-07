@@ -18,15 +18,12 @@ class Stack:
         return self.items
 
     def pop(self):
-        """移除栈顶元素。
+        """移除并返回栈顶元素。
 
-        注意：返回的是移除后的内部列表，而不是被移除的元素。
-
-        :return: 出栈后的内部列表
+        :return: 被移除的栈顶元素
         :raises IndexError: 栈为空时
         """
-        self.items.pop()
-        return self.items
+        return self.items.pop()
 
     def peek(self):
         """查看栈顶元素，但不移除。

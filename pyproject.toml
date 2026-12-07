@@ -1,16 +1,13 @@
 [project]
-name = "pythonproject3"
+name = "python-cs"
 version = "0.1.0"
-description = "Add your description here"
+description = "用 Python 手写数据结构与算法"
 readme = "README.md"
 authors = [
     { name = "cloudsmithy", email = "deep.work.max@gmail.com" }
 ]
 requires-python = ">=3.13"
 dependencies = []
-
-[project.scripts]
-pythonproject3 = "pythonproject3:main"
 
 [build-system]
 requires = ["uv_build>=0.12.16,<0.13.0"]
@@ -26,6 +23,8 @@ dev = [
 [tool.pytest.ini_options]
 pythonpath = ["src"]
 testpaths = ["tests"]
+# importlib 模式：不同子目录下的测试文件可以重名，也不会和 src 里的包名冲突
+addopts = ["--import-mode=importlib"]
 
 [tool.uv]
 package = false

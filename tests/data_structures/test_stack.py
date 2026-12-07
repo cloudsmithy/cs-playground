@@ -2,7 +2,7 @@
 
 import pytest
 
-from stack import Stack
+from data_structures.stack import Stack
 
 
 @pytest.fixture
@@ -57,11 +57,11 @@ def test_peek_empty_raises(stack):
 
 
 # ---------- pop ----------
-def test_pop_removes_top_and_returns_remaining(stack):
-    """pop 移除栈顶，返回剩余的内部列表（而不是被弹出的元素）。"""
+def test_pop_returns_top_and_removes_it(stack):
+    """pop 返回栈顶元素，并把它从栈里移除。"""
     stack.push(1)
     stack.push(2)
-    assert stack.pop() == [1]
+    assert stack.pop() == 2
     assert stack.peek() == 1
     assert stack.size() == 1
 
@@ -81,14 +81,12 @@ def test_pop_empty_raises(stack):
 
 # ---------- LIFO 顺序 ----------
 def test_lifo_order(stack):
-    """依次压入 0~4，逐个取栈顶再弹出，顺序应为 4~0（后进先出）。"""
+    """依次压入 0~4，逐个弹出，顺序应为 4~0（后进先出）。"""
     for i in range(5):
         stack.push(i)
     popped = []
     while not stack.isEmpty():
-        # pop 不返回被弹出的元素，所以先 peek 记录再 pop
-        popped.append(stack.peek())
-        stack.pop()
+        popped.append(stack.pop())
     assert popped == [4, 3, 2, 1, 0]
 
 
