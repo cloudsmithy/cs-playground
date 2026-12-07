@@ -95,6 +95,21 @@
 | `isEmpty()` | 是否为空 | `bool` |
 | `size()` | 元素个数 | `int` |
 
+### 动态数组 ArrayList（`array_list.py`，接口已定，待实现）
+
+来自《Hello 算法》，就是 Python list 的原理：底层是固定长度的数组，装满了就扩容。
+
+| 操作 | 作用 | 返回 | 复杂度 |
+|---|---|---|---|
+| `get(index)` / `set(index, item)` | 按下标读 / 写 | 元素 / 无，越界抛 `IndexError` | O(1) |
+| `append(item)` | 加到末尾，满了先扩容 | 无 | 摊还 O(1) |
+| `insert(index, item)` | 在下标处插入，后面的往后挪 | 无，越界抛 `IndexError` | O(n) |
+| `pop()` / `pop(index)` | 移除最后一个 / 下标处的元素 | 被移除的元素，空或越界抛 `IndexError` | O(1) / O(n) |
+| `size()` / `capacity()` | 元素个数 / 底层数组长度 | `int` | O(1) |
+| `isEmpty()` | 是否为空 | `bool` | O(1) |
+| `extendCapacity()` | 扩容 | 无 | O(n) |
+| `toList()` | 复制出有效元素 | 新列表 | O(n) |
+
 ### 有序列表 OrderedList（`ordered_list.py`，接口已定，待实现）
 
 元素按大小顺序排列，`add(item)` 会把元素放到正确位置，所以没有 `append` 和 `insert`。其余操作和无序列表一样：`remove`、`search`、`index`、`pop`、`pop(pos)`、`isEmpty`、`size`。
@@ -148,6 +163,18 @@
 区别在于键是有序的：中序遍历得到从小到大的键。平衡时各操作 O(log n)，退化成链时 O(n)。
 
 节点类 `TreeNode` 存键、值和左右子节点、父节点，辅助方法有 `hasLeftChild`、`hasRightChild`、`isLeftChild`、`isRightChild`、`isRoot`、`isLeaf`、`hasAnyChildren`、`hasBothChildren`、`replaceNodeData`，都返回 `bool`（最后一个返回无）。
+
+### 二叉树的数组表示 ArrayBinaryTree（`array_binary_tree.py`，接口已定，待实现）
+
+来自《Hello 算法》。按层序存进列表，空位置是 None；下标 i 的左子在 2i + 1，右子在 2i + 2，父在 (i - 1) // 2。
+
+| 操作 | 作用 | 返回 |
+|---|---|---|
+| `ArrayBinaryTree(arr)` | 用层序列表创建 | 二叉树 |
+| `val(i)` | 下标 i 的值 | 值，越界或空位返回 `None` |
+| `left(i)` / `right(i)` / `parent(i)` | 左子 / 右子 / 父的下标 | 下标，没有返回 `None` |
+| `levelOrder()` / `preOrder()` / `inOrder()` / `postOrder()` | 四种遍历 | 值的列表，跳过空位 |
+| `size()` | 列表长度（含空位） | `int` |
 
 ### AVL 树 AVLTree（`avl_tree.py`，接口已定，待实现）
 
@@ -257,6 +284,8 @@
 
 ## 参考
 
+- 《Python数据结构与算法分析》在线版：[https://runestone.academy/ns/books/published/pythonds/](https://runestone.academy/ns/books/published/pythonds/index.html)
+- 《Hello 算法》：[https://www.hello-algo.com](https://www.hello-algo.com)，每种数据结构都有图解和复杂度分析
 - Python 官方文档：[数据结构教程](https://docs.python.org/3/tutorial/datastructures.html)
 - Python 官方文档：[collections](https://docs.python.org/3/library/collections.html)、[heapq](https://docs.python.org/3/library/heapq.html)
 - Python 官方 wiki：[TimeComplexity](https://wiki.python.org/moin/TimeComplexity)

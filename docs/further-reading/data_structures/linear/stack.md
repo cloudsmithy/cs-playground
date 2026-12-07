@@ -152,6 +152,8 @@ s = Stack()
 
 ## 参考
 
+- 《Python数据结构与算法分析》：[用 Python 实现栈](https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementingaStackinPython.html)
+- 《Hello 算法》：[栈](https://www.hello-algo.com/chapter_stack_and_queue/stack/)
 - Python 官方文档：[把列表当作栈使用](https://docs.python.org/3/tutorial/datastructures.html#using-lists-as-stacks)
 - Python 官方文档：[queue.LifoQueue](https://docs.python.org/3/library/queue.html#queue.LifoQueue)
 - CPython 源码：[Objects/listobject.c](https://github.com/python/cpython/blob/3.13/Objects/listobject.c)（扩容逻辑在 `list_resize`）

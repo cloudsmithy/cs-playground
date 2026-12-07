@@ -7,17 +7,19 @@
 用 Python 手写数据结构和经典算法，再加上用户自己的练习题，用来学习。`data_structures` 和 `algorithms` 按书上章节分子包；`src/`、`tests/`、`docs/further-reading/` 的目录结构一一对应。
 
 - `src/data_structures/`：数据结构，按书上章节分子包，一个结构一个文件：
-  - `linear/`：线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表
+  - `linear/`：线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表；动态数组（《Hello 算法》第 4 章）
   - `hashing/`：散列（第 5 章）：散列表
-  - `tree/`：树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树
+  - `tree/`：树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树；二叉树的数组表示（《Hello 算法》第 7 章）
   - `graph/`：图（第 7 章）：图和顶点
   - `comparable.py`：需要比大小的结构共用的泛型上界
   - 新结构放进对应章节的子包，并在子包的 `__init__.py` 里登记；书上新章节就新建子包
-- `src/algorithms/`：书上的经典算法，按章节分子包，一个算法一个文件：`recursion/`（第 4 章）、`searching/`、`sorting/`（第 5 章）、`tree/`（第 6 章）、`graph/`（第 7 章）。算法用到的结构从 `data_structures` 导入，不在这里重新实现
+- `src/algorithms/`：书上的经典算法，按章节分子包，一个算法一个文件：`recursion/`（第 4 章）、`searching/`、`sorting/`（第 5 章）、`tree/`（第 6 章）、`graph/`（第 7 章）；只有《Hello 算法》有的：`divide_and_conquer/`（第 12 章）、`backtracking/`（第 13 章）、`dynamic_programming/`（第 14 章）、`greedy/`（第 15 章）。算法用到的结构从 `data_structures` 导入，不在这里重新实现
 - `src/problems/`：用户自己加的练习题，每题一个文件，题解函数和题目同名。书上讲的标准算法放 `algorithms/`，不放这里
 - `tests/`：和 `src/` 一一对应，`tests/data_structures/linear/test_stack.py` 测 `src/data_structures/linear/stack.py`
 - `docs/`：
   - `cheatsheet.md`：常用操作速查，新结构的操作表也加到这里
+  - `review.md`：复习总表。用户第一次没写好的操作登记到这里：错在哪、要记住什么、状态勾选框；几个操作里重复犯的错单独列一张表；变形练习只列标题和勾选框，题目和提示在 `practice/` 里。用户说复习完了才打勾
+  - `practice/`：多加练习，路径和 `src/` 对应，一个结构一篇，按操作分节。用户第一次没写好的操作就记进来：写错的地方、变形题和提示；**不写答案**。语气直说「第一次写得不好，要复习」，不用委婉
   - `further-reading/`：拓展阅读，路径和 `src/` 对应，`src/data_structures/linear/stack.py` 对应 `docs/further-reading/data_structures/linear/stack.md`
 - Python 3.13，依赖和虚拟环境用 uv 管
 
@@ -36,7 +38,15 @@ uv run pre-commit run --all-files  # 提交前全量跑一遍
 
 ## 算法和接口：按公开的定义来
 
-- 参考书是 Miller、Ranum 的《Python数据结构与算法分析》（原书 *Problem Solving with Algorithms and Data Structures using Python*）。数据结构的方法名、参数、返回值按书上的抽象数据类型（ADT）定义写，不自创变体。
+- 参考书有两本，分工不同：
+  - **接口以这本为准**：Miller、Ranum 的《Python数据结构与算法分析》（原书 *Problem Solving with Algorithms and Data Structures using Python*）。数据结构的方法名、参数、返回值按书上的抽象数据类型（ADT）定义写，不自创变体。目录也按它的章节分。
+  - **讲解和图解参考这本**：krahets 的《Hello 算法》（开源，[https://www.hello-algo.com](https://www.hello-algo.com)）。原理、动画图解、复杂度分析写得清楚，拓展阅读、练习、复习里讲原理时可以引用它对应章节的链接。
+  - **两本是合并关系，不是取交集**：
+    - 范围：只要有一本书讲了的结构或算法，本仓库都可以收。书上第一本没有的（比如《Hello 算法》里的数组、回溯、动态规划、贪心），按《Hello 算法》的章节放进对应的目录。
+    - 参考链接：两本都讲了的，两本都列；只有一本讲了的，列那一本，另一本写明没有单独讲、看哪一节相关的。不要因为某一本没有就整条不写。
+    - 第一本的在线版：[https://runestone.academy/ns/books/published/pythonds/](https://runestone.academy/ns/books/published/pythonds/index.html)，章节页面名和书的源码仓库 `RunestoneInteractive/pythonds` 里 `_sources/` 下的文件名一致。
+  - 只有《Hello 算法》有的结构，功能按它来，命名改成本仓库的风格（`isEmpty`、`levelOrder` 这种），参数顺序和 Python 内置类型一致（`insert(index, item)`），模块 docstring 里写一张和书上名字的对应。
+  - 两本不一致时，接口和命名按第一本。《Hello 算法》的代码用 snake_case、`ListNode` 这类命名，不要照搬进本仓库的代码。
 - 书上没有的，按公开资料里的通行做法（教科书、维基百科、Python 官方文档）。只用公开资料，不用任何不公开的代码或资料。
 - 数据结构自己实现。底层可以用 Python list，但不要拿 `collections.deque`、`queue`、`heapq` 这类现成结构顶替。
 - 模块 docstring 介绍这个结构：是什么、打个比方、ADT 操作列表、常见用途。

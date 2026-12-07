@@ -71,6 +71,8 @@ f-string 里的 `!r` 表示用 `repr(item)` 而不是 `str(item)` 来显示，�
 
 ## 参考
 
+- 《Python数据结构与算法分析》：[实现无序列表：链表](https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementinganUnorderedListLinkedLists.html)
+- 《Hello 算法》：[链表](https://www.hello-algo.com/chapter_array_and_linkedlist/linked_list/)
 - Python 官方文档：[raise 语句](https://docs.python.org/3/reference/simple_stmts.html#the-raise-statement)
 - Python 官方文档：[f-string 的 `!r` 转换](https://docs.python.org/3/reference/lexical_analysis.html#formatted-string-literals)
 - Python 官方文档：[list.index](https://docs.python.org/3/tutorial/datastructures.html#more-on-lists)

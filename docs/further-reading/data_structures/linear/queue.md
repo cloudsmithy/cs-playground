@@ -78,6 +78,8 @@ NULL ◄┤ 64 个槽位     ├◄───►┤ 64 个槽位     ├◄──
 
 ## 参考
 
+- 《Python数据结构与算法分析》：[用 Python 实现队列](https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementingaQueueinPython.html)
+- 《Hello 算法》：[队列](https://www.hello-algo.com/chapter_stack_and_queue/queue/)、[双向队列](https://www.hello-algo.com/chapter_stack_and_queue/deque/)
 - Python 官方文档：[collections.deque](https://docs.python.org/3/library/collections.html#collections.deque)
 - Python 官方文档：[queue — 同步队列](https://docs.python.org/3/library/queue.html)
 - CPython 源码：[Modules/_collectionsmodule.c](https://github.com/python/cpython/blob/3.13/Modules/_collectionsmodule.c)

@@ -2,20 +2,21 @@
 
 用 Python 手写数据结构和经典算法，再加上自己的练习题，用来学习。
 
-- 参考书：Miller、Ranum 的《Python数据结构与算法分析》（*Problem Solving with Algorithms and Data Structures using Python*）。
-- 方法名、参数、返回值按书上的抽象数据类型（ADT）定义来写。
+- 参考书：
+  - Miller、Ranum 的《Python数据结构与算法分析》（*Problem Solving with Algorithms and Data Structures using Python*）：方法名、参数、返回值按书上的抽象数据类型（ADT）定义来写，目录也按它的章节分。
+  - krahets 的《[Hello 算法](https://www.hello-algo.com)》（开源）：看原理、图解和复杂度分析。两本不一致时，接口按第一本。
 - 底层只用 list、dict 这类内置基础类型，不拿 `collections.deque`、`heapq` 这类现成结构顶替。
 
 ## 目录
 
-按书上的章节分，`src/`、`tests/`、`docs/further-reading/` 三边的目录结构一一对应。
+按书上的章节分（两本书合并：只有《Hello 算法》讲的，按它的章节放），`src/`、`tests/`、`docs/further-reading/` 三边的目录结构一一对应。
 
 ```
 src/
   data_structures/   数据结构，一个结构一个文件
-    linear/          线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表
+    linear/          线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表、动态数组
     hashing/         散列（第 5 章）：散列表
-    tree/            树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树
+    tree/            树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树、二叉树的数组表示
     graph/           图（第 7 章）：图、顶点
     comparable.py    需要比大小的结构共用的类型约束
   algorithms/        经典算法，一个算法一个文件
@@ -24,11 +25,17 @@ src/
     sorting/         排序（第 5 章）
     tree/            树的算法（第 6 章）：遍历、解析树
     graph/           图的算法（第 7 章）：BFS、DFS、最短路径、最小生成树
+    divide_and_conquer/  分治（《Hello 算法》第 12 章）
+    backtracking/    回溯（《Hello 算法》第 13 章）
+    dynamic_programming/ 动态规划（《Hello 算法》第 14 章）
+    greedy/          贪心（《Hello 算法》第 15 章）
   problems/          自己加的练习题，一题一个文件
 tests/               测试
 docs/
   cheatsheet.md      常用操作速查
+  review.md          复习：第一次写得不好的操作、反复犯的错、变形练习进度
   further-reading/   拓展阅读
+  practice/          多加练习：第一次没写好、要复习的
 ```
 
 ## 进度
@@ -42,11 +49,13 @@ docs/
 | | 双端队列 Deque | `linear/deque.py` | 接口已定，待实现 |
 | | 无序列表 UnorderedList | `linear/unordered_list.py` | 接口已定，待实现 |
 | | 有序列表 OrderedList | `linear/ordered_list.py` | 接口已定，待实现 |
+| | 动态数组 ArrayList（《Hello 算法》） | `linear/array_list.py` | 接口已定，待实现 |
 | 散列（第 5 章） | 散列表 HashTable | `hashing/hash_table.py` | 接口已定，待实现 |
 | 树（第 6 章） | 二叉树 BinaryTree | `tree/binary_tree.py` | 接口已定，待实现 |
 | | 二叉堆 BinaryHeap | `tree/binary_heap.py` | 接口已定，待实现 |
 | | 二叉搜索树 BinarySearchTree、节点 TreeNode | `tree/binary_search_tree.py` | 接口已定，待实现 |
 | | AVL 树 AVLTree | `tree/avl_tree.py` | 接口已定，待实现 |
+| | 二叉树的数组表示 ArrayBinaryTree（《Hello 算法》） | `tree/array_binary_tree.py` | 接口已定，待实现 |
 | 图（第 7 章） | 图 Graph、顶点 Vertex | `graph/graph.py` | 接口已定，待实现 |
 
 文件路径都在 `src/data_structures/` 下。
@@ -62,6 +71,10 @@ docs/
   - [栈 Stack](docs/further-reading/data_structures/linear/stack.md)：list 的动态数组实现；泛型 `class Stack[T]`
   - [队列 Queue](docs/further-reading/data_structures/linear/queue.md)：collections.deque 的分块链表实现
   - [无序列表 UnorderedList](docs/further-reading/data_structures/linear/unordered_list.md)：找不到元素时怎么抛异常；`raise ValueError` 带不带信息；f-string 的 `!r`
+
+- [复习](docs/review.md)：第一次写得不好的操作，每条写清错在哪、要记住什么，带复习和练习的进度勾选框。
+- 多加练习：第一次没写好、要复习的操作，附变形题。只有题目和提示，不给答案。
+  - [无序列表（链表）](docs/practice/data_structures/linear/unordered_list.md)：remove、insert
 
 ## 上手
 
