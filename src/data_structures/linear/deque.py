@@ -18,49 +18,53 @@
 """
 
 
-class Deque[T]:
-    """双端队列：前端和后端都能添加、移除元素。
+class Deque:
+    """双端队列：前端和后端都能添加、移除元素。"""
 
-    T 是元素类型，比如 Deque[int]。
-    """
-
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空双端队列。"""
+        self.items = []
 
-    def addFront(self, item: T) -> None:
+    def addFront(self, item):
         """在前端添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
         """
+        self.items.insert(0, item)
 
-    def addRear(self, item: T) -> None:
+    def addRear(self, item):
         """在后端添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
         """
+        self.items.append(item)
 
-    def removeFront(self) -> T:
+    def removeFront(self):
         """从前端移除一个元素并返回它。
 
         :return: 被移除的前端元素
         :raises IndexError: 双端队列为空时
         """
+        return self.items.pop(0)
 
-    def removeRear(self) -> T:
+    def removeRear(self):
         """从后端移除一个元素并返回它。
 
         :return: 被移除的后端元素
         :raises IndexError: 双端队列为空时
         """
+        return self.items.pop()
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """检查双端队列是否为空。
 
         :return: 布尔值，为空返回 True，否则返回 False
         """
+        return len(self.items) == 0
 
-    def size(self) -> int:
+    def size(self):
         """返回双端队列中元素的数目。
 
         :return: 整数，元素个数
         """
+        return len(self.items)

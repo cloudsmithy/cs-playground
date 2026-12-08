@@ -6,7 +6,6 @@
 - ``hashing``：散列（第 5 章）：散列表
 - ``tree``：树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树、二叉树的数组表示
 - ``graph``：图（第 7 章）：图和顶点
-- ``comparable``：Comparable 约束，需要比大小的结构用它当泛型上界
 
 每个结构的实际实现和对比见 ``docs/further-reading/data_structures/``，
 目录结构和这里一一对应。

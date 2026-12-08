@@ -22,40 +22,37 @@
 常见用途：维护排行榜、按优先级排列的任务、合并有序数据。
 """
 
-from data_structures.comparable import Comparable
 
-
-class OrderedList[T: Comparable]:
+class OrderedList:
     """有序列表：元素按从小到大排列，添加时自动放到正确位置。
 
-    T 是元素类型，上界是 Comparable：元素之间要能用 ``<`` 比较大小，
-    比如 OrderedList[int]。
+    元素之间要能用 ``<`` 比较大小。
     """
 
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空有序列表。"""
 
-    def add(self, item: T) -> None:
+    def add(self, item):
         """把元素放到保持有序的位置上，不返回任何值。
 
         :param item: 要添加的元素
         """
 
-    def remove(self, item: T) -> None:
+    def remove(self, item):
         """删除第一个等于 item 的元素，不返回任何值。
 
         :param item: 要删除的元素
         :raises ValueError: 列表中没有 item 时
         """
 
-    def search(self, item: T) -> bool:
+    def search(self, item):
         """检查列表中是否有等于 item 的元素。
 
         :param item: 要查找的元素
         :return: 布尔值，找到返回 True，否则返回 False
         """
 
-    def index(self, item: T) -> int:
+    def index(self, item):
         """返回第一个等于 item 的元素的下标。
 
         :param item: 要查找的元素
@@ -63,7 +60,7 @@ class OrderedList[T: Comparable]:
         :raises ValueError: 列表中没有 item 时
         """
 
-    def pop(self, pos: int | None = None) -> T:
+    def pop(self, pos=None):
         """移除并返回指定下标的元素，不传 pos 时移除最后一个。
 
         :param pos: 要移除的元素下标，默认 None 表示最后一个
@@ -71,13 +68,13 @@ class OrderedList[T: Comparable]:
         :raises IndexError: 列表为空或下标越界时
         """
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """检查列表是否为空。
 
         :return: 布尔值，为空返回 True，否则返回 False
         """
 
-    def size(self) -> int:
+    def size(self):
         """返回列表中元素的数目。
 
         :return: 整数，元素个数

@@ -4,7 +4,14 @@
 
 ## 项目
 
-用 Python 手写数据结构和经典算法，再加上用户自己的练习题，用来学习。`data_structures` 和 `algorithms` 按书上章节分子包；`src/`、`tests/`、`docs/further-reading/` 的目录结构一一对应。
+仓库叫 `cs-playground`，用来学习，分两部分：
+
+1. **Python**：手写数据结构和经典算法，再加上用户自己的练习题。`data_structures` 和 `algorithms` 按书上章节分子包；`src/`、`tests/`、`docs/further-reading/` 的目录结构一一对应。
+2. **Go**：`go/` 目录，Go Tour 的中文手把手教程，规矩见下面「Go（`go/` 目录）」一节。
+
+除了「Go」那一节，本文件的规矩都是给 Python 部分定的。
+
+Python 部分的目录：
 
 - `src/data_structures/`：数据结构，按书上章节分子包，一个结构一个文件：
   - `linear/`：线性结构（第 3 章）：栈、队列、双端队列、无序列表、有序列表；动态数组（《Hello 算法》第 4 章）
@@ -21,7 +28,9 @@
   - `review.md`：复习总表。用户第一次没写好的操作登记到这里：错在哪、要记住什么、状态勾选框；几个操作里重复犯的错单独列一张表；变形练习只列标题和勾选框，题目和提示在 `practice/` 里。用户说复习完了才打勾
   - `practice/`：多加练习，路径和 `src/` 对应，一个结构一篇，按操作分节。用户第一次没写好的操作就记进来：写错的地方、变形题和提示；**不写答案**。语气直说「第一次写得不好，要复习」，不用委婉
   - `further-reading/`：拓展阅读，路径和 `src/` 对应，`src/data_structures/linear/stack.py` 对应 `docs/further-reading/data_structures/linear/stack.md`
+  - `visualizations/`：动画演示，路径和 `src/` 对应，一个操作一个自包含的 HTML 文件（three.js 从 CDN 加载，不起服务、不监听端口），比如 `docs/visualizations/data_structures/linear/unordered_list_remove.html`。支持用网址参数直接打开某一步，改完用无头 Chrome 截图确认能渲染
 - Python 3.13，依赖和虚拟环境用 uv 管
+- `go/`：Go 部分，独立的 Go module（`go/go.mod`），Go 1.25
 
 ## 常用命令
 
@@ -32,9 +41,15 @@ uv run ruff check --fix .          # lint，flake8 的规则也在这里面
 uv run ruff format .               # 格式化
 uv run mypy                        # 类型检查
 uv run pre-commit run --all-files  # 提交前全量跑一遍
+
+# Go 部分，在 go/ 目录里跑
+cd go
+gofmt -l .                         # 列出没格式化的文件，-w 直接改
+go vet ./...                       # 静态检查
+go test ./...                      # 跑测试和示例
 ```
 
-改完代码至少跑测试、`ruff check` 和 `mypy`，都过了才算完。
+改完 Python 代码至少跑测试、`ruff check` 和 `mypy`；改完 Go 代码至少跑 `gofmt`、`go vet`、`go test`。都过了才算完。pre-commit 两边都会跑（Go 的钩子只在 `go/` 下有改动时跑）。
 
 ## 算法和接口：按公开的定义来
 
@@ -106,6 +121,22 @@ None 只在第 1 条「书上定义的查不到」时出现。拿不准某个情
 - 用 pytest。每个测试用 fixture 拿一个新实例，每个测试函数写一句中文 docstring，按 `# ---------- push ----------` 这种注释分组。
 - 覆盖空结构、单元素、多元素的顺序，以及 None、0、`""` 这类假值元素。
 - 改了行为，代码、docstring、测试三处一起改。
+
+## Go（`go/` 目录）
+
+Go Tour（[go.dev/tour](https://go.dev/tour)，中文版《Go 语言之旅》[tour.go-zh.org](https://tour.go-zh.org)）的中文手把手教程。
+
+- 章节和 Tour 一致，一章一个目录：`go/tour/basics/`、`flowcontrol/`、`moretypes/`、`methods/`、`generics/`、`concurrency/`。总目录和练习进度在 `go/tour/README.md`。
+- 每章目录里：
+  - `README.md`：讲解。Tour 的每一页一节，标题后面放 Tour 那一页的链接；每节讲概念、贴代码和输出，写「和 Python 比」；结尾一张「这一章要记住的」表。第 1 章 `basics/README.md` 是样板，新章节照它写。
+  - `example_test.go`：讲解里的示例代码，写成 `Example_xxx` 函数，末尾 `// Output:` 是真实输出，`go test` 会逐字核对。输出不固定的（随机数、时间、goroutine 的执行顺序）不写 `// Output:`，讲解里说明为什么。
+  - `doc.go`：包注释。
+  - 练习：Tour 的一道练习一个文件，只写类型、函数和方法的签名、中文注释，函数体写 `panic("TODO: 自己实现")`（Go 有返回值的函数不能空着，这是骨架阶段唯一的写法）。测试文件 `xxx_test.go` 只留 `package` 一行和一行注释占位。讲解里写题目和提示，**不写答案**。
+- `go/tour/internal/`：Tour 练习要用的辅助包（`pic`、`wc`、`reader`、`tree`），从 [golang/tour](https://github.com/golang/tour) 原样复制，BSD 许可，不要改。
+- 只用标准库和 `internal/`，不加外部依赖：本机的 Go 模块代理经常连不上，加了依赖 `go test` 就跑不起来。
+- 风格：格式以 `gofmt` 为准；命名按 Go 的习惯（导出的名字首字母大写、驼峰），不套用 Python 部分的命名规矩；注释用中文，导出的名字要有以这个名字开头的注释（Go doc 的习惯）。
+- 讲解里的运行结果、编译报错要实际跑出来，不要凭印象写。
+- 分工和 Python 一样：练习的实现和测试由用户写，用户明确说「帮我实现」「写测试」才写。
 
 ## 隐私：不能有 PII
 

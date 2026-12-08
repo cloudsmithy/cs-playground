@@ -29,42 +29,39 @@
 """
 
 
-class Node[T]:
-    """链表节点：存一个值，以及指向下一个节点的引用。
+class Node:
+    """链表节点：存一个值，以及指向下一个节点的引用。"""
 
-    T 是值的类型，比如 Node[int]。
-    """
-
-    def __init__(self, initdata: T) -> None:
+    def __init__(self, initdata):
         """创建一个节点，下一个节点为 None。
 
         :param initdata: 节点存的值
         """
         self.data = initdata
-        self.next: Node[T] | None = None
+        self.next = None
 
-    def getData(self) -> T:
+    def getData(self):
         """返回节点存的值。
 
         :return: 节点的值
         """
         return self.data
 
-    def getNext(self) -> "Node[T] | None":
+    def getNext(self):
         """返回下一个节点。
 
         :return: 下一个节点，没有返回 None
         """
         return self.next
 
-    def setData(self, newdata: T) -> None:
+    def setData(self, newdata):
         """修改节点存的值，不返回任何值。
 
         :param newdata: 新的值
         """
         self.data = newdata
 
-    def setNext(self, newnext: "Node[T] | None") -> None:
+    def setNext(self, newnext):
         """修改指向下一个节点的引用，不返回任何值。
 
         :param newnext: 新的下一个节点，None 表示这是最后一个
@@ -72,17 +69,14 @@ class Node[T]:
         self.next = newnext
 
 
-class UnorderedList[T]:
-    """无序列表：用链表把节点串起来，只记住头节点。
+class UnorderedList:
+    """无序列表：用链表把节点串起来，只记住头节点。"""
 
-    T 是元素类型，比如 UnorderedList[int]。
-    """
-
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空列表，头节点为 None。"""
-        self.head: Node[T] | None = None
+        self.head = None
 
-    def add(self, item: T) -> None:
+    def add(self, item):
         """在列表头部添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
@@ -91,7 +85,7 @@ class UnorderedList[T]:
         new_node.next = self.head
         self.head = new_node
 
-    def append(self, item: T) -> None:
+    def append(self, item):
         """在列表末尾添加一个元素，不返回任何值。
 
         :param item: 要添加的元素
@@ -105,22 +99,57 @@ class UnorderedList[T]:
             current = current.next
         current.next = new_node
 
-    def insert(self, pos: int, item: T) -> None:
+    def insert(self, pos, item):
         """在下标 pos 处插入一个元素，原来 pos 及之后的元素往后移，不返回任何值。
 
         :param pos: 插入的位置，从 0 开始
         :param item: 要插入的元素
         :raises IndexError: pos 越界时
         """
+        if pos < 0:
+            raise IndexError("insert index out of range")
 
-    def remove(self, item: T) -> None:
+        new_node = Node(item)
+        if pos == 0:
+            new_node.next = self.head
+            self.head = new_node
+            return
+
+        cnt = 0
+        current = self.head
+
+        while current is not None:
+            if cnt == pos - 1:
+                new_node.next = current.next
+                current.next = new_node
+                return
+            cnt += 1
+            current = current.next
+        raise IndexError("insert index out of range")  # 3
+
+    def remove(self, item):
         """删除第一个等于 item 的元素，不返回任何值。
 
         :param item: 要删除的元素
         :raises ValueError: 列表中没有 item 时
         """
+        if self.head is None:
+            raise ValueError(f"{item!r} is not in list")
 
-    def search(self, item: T) -> bool:
+        if self.head.data == item:
+            self.head = self.head.next
+            return
+
+        pre = self.head
+        current = self.head.next
+        while current is not None:
+            if current.data == item:
+                pre.next = current.next
+                return
+            pre, current = current, current.next
+        raise ValueError(f"{item!r} is not in list")
+
+    def search(self, item):
         """检查列表中是否有等于 item 的元素。
 
         :param item: 要查找的元素
@@ -133,7 +162,7 @@ class UnorderedList[T]:
             current = current.next
         return False
 
-    def index(self, item: T) -> int:
+    def index(self, item):
         """返回第一个等于 item 的元素的下标。
 
         :param item: 要查找的元素
@@ -150,7 +179,7 @@ class UnorderedList[T]:
         # 空列表时循环一次都不执行，也会走到这里，所以不用单独判断
         raise ValueError(f"{item!r} is not in list")
 
-    def pop(self, pos: int | None = None) -> T:
+    def pop(self, pos=None):
         """移除并返回指定下标的元素，不传 pos 时移除最后一个。
 
         :param pos: 要移除的元素下标，默认 None 表示最后一个
@@ -158,10 +187,10 @@ class UnorderedList[T]:
         :raises IndexError: 列表为空或下标越界时
         """
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         return self.head is None
 
-    def size(self) -> int:
+    def size(self):
         """返回列表中元素的数目。
 
         :return: 整数，元素个数

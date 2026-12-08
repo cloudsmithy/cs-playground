@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>链表 remove：pre / current 和 current / current.next 对照</title>
+<style>
+  :root { --bg: #0f1424; --bar: #141b30; --line: #26304f; --text: #e6ebff; --muted: #93a0c8; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); overflow: hidden;
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+  button, input { font: inherit; }
+
+  #top { position: fixed; top: 0; left: 0; right: 0; height: 56px; display: flex; align-items: center;
+    gap: 10px; padding: 0 16px; background: var(--bar); border-bottom: 1px solid var(--line); font-size: 14px; }
+  #top .title { font-weight: 600; font-size: 16px; margin-right: 8px; }
+  #top label { color: var(--muted); display: flex; align-items: center; gap: 6px; }
+  #top input[type=text] { width: 120px; padding: 5px 8px; border-radius: 7px; border: 1px solid var(--line);
+    background: #0b1020; color: var(--text); }
+  #top input#item { width: 56px; }
+  #top .grow { flex: 1; }
+  #top button { padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: #1b2542;
+    color: var(--text); cursor: pointer; }
+  #top button:hover { border-color: #2ec4ff; }
+  #top button.primary { background: #145a7a; border-color: #1f86b5; }
+  #counter { color: var(--muted); min-width: 52px; text-align: center; }
+
+  #stage, #labels { position: fixed; top: 56px; bottom: 100px; left: 0; right: 0; }
+  #labels { pointer-events: none; overflow: hidden; }
+
+  #caption { position: fixed; left: 0; right: 0; bottom: 0; height: 100px; padding: 10px 22px;
+    background: var(--bar); border-top: 1px solid var(--line); }
+  #legend { font-size: 13px; color: var(--muted); display: flex; gap: 18px; }
+  #legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+  #msg { margin-top: 8px; font-size: 18px; line-height: 1.55; }
+
+  .lbl { position: absolute; left: 0; top: 0; white-space: nowrap; will-change: transform; }
+  .val { font-weight: 600; font-size: calc(var(--u) * 0.6); color: #fff; }
+  .nl { font-size: calc(var(--u) * 0.2); color: #8d9bc7; }
+  .box { font-size: calc(var(--u) * 0.3); color: #d7e0ff; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .ptr span { position: relative; display: inline-block; padding: 0.1em 0.5em; border-radius: 0.4em;
+    background: var(--c); color: #0b1020; font: 700 calc(var(--u) * 0.34) ui-monospace, Menlo, Consolas, monospace; }
+  .ptr span::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+    border: 0.3em solid transparent; border-top: 0.4em solid var(--c); }
+  .cmp { font: 600 calc(var(--u) * 0.28) ui-monospace, Menlo, Consolas, monospace; color: #facc15; }
+  .cmp.ok { color: #4ade80; }
+  .tag { font-weight: 600; font-size: calc(var(--u) * 0.28); color: #ffb4b4; }
+  .crash { font: 700 calc(var(--u) * 0.3) ui-monospace, Menlo, Consolas, monospace; color: #fff;
+    background: #b91c1c; padding: 0.15em 0.5em; border-radius: 0.4em; }
+  .lane { font-size: max(13px, calc(var(--u) * 0.32)); display: flex; align-items: center; gap: 0.7em; }
+  .lane .t { font-weight: 700; }
+  .lane code { font-family: ui-monospace, Menlo, Consolas, monospace; background: #0b1020; border: 1px solid var(--line);
+    padding: 0.15em 0.55em; border-radius: 0.35em; color: #cfe8ff; }
+  .lane .st { color: var(--muted); }
+  .lane .st.ok { color: #4ade80; }
+  .lane .st.err { color: #ff8a8a; font-weight: 600; }
+
+  #codePanel { position: fixed; top: 66px; right: 16px; padding: 14px 16px; background: rgba(20, 27, 48, 0.97);
+    border: 1px solid var(--line); border-radius: 12px; display: flex; gap: 18px; z-index: 5; }
+  #codePanel[hidden] { display: none; }
+  #codePanel h3 { margin: 0 0 6px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  #codePanel pre { margin: 0; font: 12.5px/1.6 ui-monospace, Menlo, Consolas, monospace; color: #cfd8ff; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+<div id="top">
+  <span class="title">链表 remove：两种写法对照</span>
+  <label>列表 <input id="list" type="text" value="1, 2, 3, 4"></label>
+  <label>删除 <input id="item" type="text" value="3"></label>
+  <label><input id="showC" type="checkbox"> 加一行 ❌ 混用写法</label>
+  <span class="grow"></span>
+  <button id="codeBtn">完整代码</button>
+  <button id="reset">重来</button>
+  <button id="prev">◀ 上一步</button>
+  <span id="counter"></span>
+  <button id="next" class="primary">下一步 ▶</button>
+  <button id="play">自动播放</button>
+</div>
+
+<div id="codePanel" hidden>
+  <div><h3>A · pre / current</h3><pre>pre = None
+current = self.head
+while current is not None:
+    if current.data == item:
+        if pre is None:
+            self.head = current.next
+        else:
+            pre.next = current.next
+        return
+    pre = current
+    current = current.next
+raise ValueError</pre></div>
+  <div><h3>B · current / current.next</h3><pre>if self.head is None:
+    raise ValueError
+if self.head.data == item:
+    self.head = self.head.next
+    return
+current = self.head
+while current.next is not None:
+    if current.next.data == item:
+        current.next = current.next.next
+        return
+    current = current.next
+raise ValueError</pre></div>
+  <div><h3>❌ 混用</h3><pre>current = self.head
+while current is not None:
+    if current.data == item:
+        # 检查的是 current，
+        # 删掉的却是 current 后面那个
+        current.next = current.next.next
+        return
+    current = current.next
+raise ValueError</pre></div>
+</div>
+
+<div id="stage"></div>
+<div id="labels"></div>
+
+<div id="caption">
+  <div id="legend">
+    <span><i style="background:#ff9f43"></i>前一个节点（要改它的 next）</span>
+    <span><i style="background:#2ec4ff"></i>正在检查的节点</span>
+    <span><i style="background:#ff4d4d"></i>要改的那根线</span>
+    <span>键盘：→ 下一步　← 上一步　空格 自动播放</span>
+  </div>
+  <div id="msg"></div>
+</div>
+
+<script type="module">
+import * as THREE from "three";
+
+const $ = (id) => document.getElementById(id);
+const stage = $("stage");
+const labelsEl = $("labels");
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+// ---------------------------------------------------------------------------
+// 每一行（写法）的设定：指针按「角色」上色，A 的 pre 和 B 的 current 都是橙色
+// ---------------------------------------------------------------------------
+const ROLE = { prev: "#ff9f43", cur: "#2ec4ff" };
+const LANES = {
+  A: {
+    title: "A · pre / current（书上的写法）",
+    ptrs: [{ key: "pre", name: "pre", role: "prev" }, { key: "cur", name: "current", role: "cur" }],
+  },
+  B: {
+    title: "B · current / current.next（先单独处理头）",
+    ptrs: [{ key: "cur", name: "current", role: "prev" }, { key: "aux", name: "current.next", role: "cur" }],
+  },
+  C: {
+    title: "❌ 混用：检查 current，却改 current.next",
+    ptrs: [{ key: "cur", name: "current", role: "cur" }],
+  },
+};
+
+// ---------------------------------------------------------------------------
+// 模拟：几种写法同步往前走，每一步记一张快照
+// ---------------------------------------------------------------------------
+function simulate(vals, item, withC) {
+  const n = vals.length;
+  const t = vals.indexOf(item);
+  const r = /^-?\d+(\.\d+)?$/.test(item) ? item : `'${item}'`;
+  const v = (i) => (i === null || i === undefined ? "None" : vals[i]);
+  const mark = (i) => (vals[i] === item ? "✓" : "✗");
+  const cmpOf = (i) => (i === null || i >= n ? null : { idx: i, ok: vals[i] === item });
+  const init = () => ({
+    head: n ? 0 : null,
+    next: vals.map((_, i) => (i + 1 < n ? i + 1 : null)),
+    removed: null, wrong: false, crash: false,
+  });
+  const st = { A: init(), B: init(), C: init() };
+  const listStr = (s) => {
+    const out = [];
+    for (let i = s.head, g = 0; i !== null && g < 50; i = s.next[i], g++) out.push(vals[i]);
+    return "self.head → " + [...out, "None"].join(" → ");
+  };
+  const steps = [];
+  const push = (caption, lanes, tidy = false) => {
+    const snap = { caption, tidy, lanes: {} };
+    for (const k of ["A", "B", "C"]) {
+      const s = st[k];
+      const o = lanes[k] || {};
+      snap.lanes[k] = {
+        head: s.head, next: s.next.slice(), removed: s.removed, wrong: s.wrong, crash: s.crash,
+        ptr: o.ptr || {}, cmp: o.cmp ?? null, hl: o.hl ?? null,
+        code: o.code || "", status: o.status || "", kind: o.kind || "",
+      };
+    }
+    steps.push(snap);
+  };
+
+  push(`要删除 ${r}。上面一行是写法 A（pre / current），下面一行是写法 B（current / current.next）。按 → 或「下一步」开始。`, {});
+
+  if (n === 0) {
+    const err = { code: "raise ValueError", status: "列表是空的", kind: "err" };
+    push("列表是空的，两种写法都直接 raise ValueError。", {
+      A: { ...err, ptr: { pre: null, cur: null } }, B: err, C: { ...err, ptr: { cur: null } },
+    });
+    return steps;
+  }
+
+  // 第一步：两种写法都先看头节点
+  const c0 = cmpOf(0);
+  push(
+    t === 0
+      ? `两种写法都先看第一个节点：${v(0)} 就是要删的。`
+      : `两种写法都先看第一个节点 ${v(0)}，不是 ${r}。A 的 pre 是 None，意思是 current 前面没有节点，只有 self.head。`,
+    {
+      A: { ptr: { pre: null, cur: 0 }, cmp: c0, code: "pre = None;  current = self.head", status: `current.data == ${r} ?  ${mark(0)}` },
+      B: { cmp: c0, code: "if self.head.data == item:", status: `self.head.data == ${r} ?  ${mark(0)}` },
+      C: { ptr: { cur: 0 }, cmp: c0, code: "current = self.head", status: `current.data == ${r} ?  ${mark(0)}` },
+    },
+  );
+
+  // 往后走：A 的 (pre, current) 始终等于 B 的 (current, current.next)
+  const last = t >= 0 ? t : n;
+  for (let k = 1; k <= last; k++) {
+    const end = k === n;
+    const ck = cmpOf(k);
+    const cap = end
+      ? "走到底了：A 的 current、B 的 current.next 都变成 None，循环结束，没找到。"
+      : k === 1
+        ? `往后走一格。看颜色：A 的 pre 和 B 的 current 都在 ${v(0)} 上（橙色），A 的 current 和 B 的 current.next 都在 ${v(1)} 上（蓝色）。两种写法拿着同一对节点，只是叫法不同。`
+        : `再走一格：A 的 (pre, current) 和 B 的 (current, current.next) 都是 (${v(k - 1)}, ${v(k)})。` + (ck && ck.ok ? `${v(k)} 就是要删的。` : "");
+    push(cap, {
+      A: {
+        ptr: { pre: k - 1, cur: end ? null : k }, cmp: ck, code: "pre = current;  current = current.next",
+        status: end ? "current is None，循环结束" : `current.data == ${r} ?  ${mark(k)}`,
+      },
+      B: {
+        ptr: { cur: k - 1, aux: end ? null : k }, cmp: ck, code: k === 1 ? "current = self.head" : "current = current.next",
+        status: end ? "current.next is None，循环结束" : `current.next.data == ${r} ?  ${mark(k)}`,
+      },
+      C: {
+        ptr: { cur: end ? null : k }, cmp: ck, code: "current = current.next",
+        status: end ? "current is None，循环结束" : `current.data == ${r} ?  ${mark(k)}`,
+      },
+    });
+  }
+
+  if (t < 0) {
+    const err = { code: `raise ValueError(f"{item!r} is not in list")`, status: "列表不变", kind: "err" };
+    push(`${r} 不在列表里：两种写法都 raise ValueError，列表不变。`, {
+      A: { ...err, ptr: { pre: n - 1, cur: null } },
+      B: { ...err, ptr: { cur: n - 1, aux: null } },
+      C: { ...err, ptr: { cur: null } },
+    });
+    return steps;
+  }
+
+  // 找到了：标出要改的那根线
+  const ct = cmpOf(t);
+  const pa = t > 0 ? { pre: t - 1, cur: t } : { pre: null, cur: t };
+  const pb = t > 0 ? { cur: t - 1, aux: t } : {};
+  const cTail = t + 1 >= n;
+  push(
+    t > 0
+      ? `找到 ${v(t)}。要把它从链上拿掉，得改它前一个节点 ${v(t - 1)} 的 next（红线）。A 里这根线叫 pre.next，B 里叫 current.next，是同一根。`
+      : `要删的是第一个节点，它前面没有节点，要改的红线是 self.head。A 靠「pre 是 None」认出这种情况，B 在循环之前就单独处理了。`,
+    {
+      A: {
+        ptr: pa, cmp: ct, hl: t - 1,
+        code: t > 0 ? "pre.next = current.next" : "if pre is None:  self.head = current.next",
+        status: t > 0 ? "要改的是 pre.next（红线）" : "要改的是 self.head（红线）",
+      },
+      B: {
+        ptr: pb, cmp: ct, hl: t - 1,
+        code: t > 0 ? "current.next = current.next.next" : "self.head = self.head.next",
+        status: t > 0 ? "要改的是 current.next（红线）" : "要改的是 self.head（红线）",
+      },
+      C: {
+        ptr: { cur: t }, cmp: ct, hl: t, kind: "err", code: "current.next = current.next.next",
+        status: cTail ? `❌ ${v(t)} 是尾节点，current.next 是 None，再取 .next 会崩` : `❌ 红线是 ${v(t)} 自己的 next，改了会删掉 ${v(t + 1)}`,
+      },
+    },
+  );
+
+  // 改线：A、B 改的是同一根
+  const after = st.A.next[t];
+  for (const k of ["A", "B"]) {
+    if (t > 0) st[k].next[t - 1] = st[k].next[t];
+    else st[k].head = st[k].next[t];
+    st[k].removed = t;
+  }
+  let cStatus;
+  if (cTail) {
+    st.C.crash = true;
+    cStatus = "AttributeError: 'NoneType' object has no attribute 'next'";
+  } else {
+    st.C.next[t] = st.C.next[t + 1];
+    st.C.removed = t + 1;
+    st.C.wrong = true;
+    cStatus = `❌ 删掉的是 ${v(t + 1)}，${r} 还在`;
+  }
+  const from = t > 0 ? v(t - 1) : "self.head";
+  push(
+    `把红线从 ${v(t)} 挪到 ${v(after)}。${v(t)} 自己还指着后面，但已经没有任何东西指向它，从 self.head 出发再也走不到它。`,
+    {
+      A: { ptr: pa, hl: t - 1, code: t > 0 ? "pre.next = current.next" : "self.head = current.next", status: `${from} → ${v(after)}，跳过了 ${v(t)}`, kind: "ok" },
+      B: { ptr: pb, hl: t - 1, code: t > 0 ? "current.next = current.next.next" : "self.head = self.head.next", status: `${from} → ${v(after)}，跳过了 ${v(t)}`, kind: "ok" },
+      C: { ptr: { cur: t }, hl: t, code: "current.next = current.next.next", status: cStatus, kind: "err" },
+    },
+  );
+
+  push(
+    withC
+      ? "删完了：A 和 B 的结果一样；❌ 混用写法检查的和改的不是同一个节点，删错了或者直接崩了。"
+      : "删完了：两种写法结果一样。区别只在给「前一个节点」和「正在检查的节点」起的名字不同。",
+    {
+      A: { code: "return", status: listStr(st.A), kind: "ok" },
+      B: { code: "return", status: listStr(st.B), kind: "ok" },
+      C: { code: cTail ? "💥 程序崩了" : "return", status: cTail ? "AttributeError" : `${listStr(st.C)}  ❌`, kind: "err" },
+    },
+    true,
+  );
+  return steps;
+}
+
+// ---------------------------------------------------------------------------
+// three.js：正面平视的正交相机
+// ---------------------------------------------------------------------------
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+stage.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0f1424);
+const camera = new THREE.OrthographicCamera(-10, 10, 6, -6, 0.1, 100);
+camera.position.set(0, 2.5, 30);
+camera.lookAt(0, 0, 0);
+scene.add(new THREE.AmbientLight(0xffffff, 0.9));
+const sun = new THREE.DirectionalLight(0xffffff, 1.0);
+sun.position.set(3, 8, 10);
+scene.add(sun);
+
+const SP = 2.8;          // 节点间距
+const LANE_GAP = 6;      // 两行之间的距离
+const COL = {
+  node: 0x3d5591, next: 0x27345a, cmp: 0xb8920c, ok: 0x1f9d55, removed: 0xa83232,
+  none: 0x353f5c, head: 0x1d5f4b, arrow: 0xcfd8ff, hl: 0xff4d4d, dead: 0xff8a8a,
+};
+const GEO = {
+  data: new THREE.BoxGeometry(1.2, 1.1, 0.5),
+  next: new THREE.BoxGeometry(0.6, 1.1, 0.5),
+  dot: new THREE.SphereGeometry(0.1, 16, 12),
+  head: new THREE.BoxGeometry(2.3, 0.9, 0.5),
+  none: new THREE.BoxGeometry(1.2, 0.9, 0.4),
+  cone: new THREE.ConeGeometry(0.15, 0.36, 16),
+};
+const UP = new THREE.Vector3(0, 1, 0);
+
+let stageW = 1, stageH = 1;
+const tmp = new THREE.Vector3();
+const ANCHOR = {
+  center: "translate(-50%,-50%)", bottom: "translate(-50%,-100%)",
+  top: "translate(-50%,0)", left: "translate(0,-50%)",
+};
+
+// 文字都用 HTML 叠在画布上，每帧按 3D 位置投影到屏幕
+class Label {
+  constructor(cls, anchor = "center") {
+    this.el = document.createElement("div");
+    this.el.className = "lbl " + cls;
+    this.anchor = anchor;
+    this.pos = new THREE.Vector3();
+    this.opacity = 1;
+    this.html = null;
+    labelsEl.appendChild(this.el);
+  }
+  set(html) {
+    if (html !== this.html) { this.el.innerHTML = html; this.html = html; }
+  }
+  place() {
+    tmp.copy(this.pos).project(camera);
+    const x = ((tmp.x + 1) / 2) * stageW;
+    const y = ((1 - tmp.y) / 2) * stageH;
+    this.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) ${ANCHOR[this.anchor]}`;
+    this.el.style.opacity = this.opacity.toFixed(3);
+    this.el.style.display = this.opacity < 0.02 ? "none" : "";
+  }
+  remove() { this.el.remove(); }
+}
+
+// 箭头：管子 + 锥形箭头。终点和拱起的高度都平滑过渡，改线时能看到箭头滑过去
+class Arrow {
+  constructor() {
+    this.mat = new THREE.MeshBasicMaterial({ color: COL.arrow, transparent: true });
+    this.tube = new THREE.Mesh(new THREE.BufferGeometry(), this.mat);
+    this.cone = new THREE.Mesh(GEO.cone, this.mat);
+    scene.add(this.tube, this.cone);
+    this.end = null;
+    this.h = 0;
+    this.key = "";
+  }
+  update(S, E0, hT, k, r) {
+    if (!this.end) { this.end = E0.clone(); this.h = hT; }
+    else { this.end.lerp(E0, k); this.h += (hT - this.h) * k; }
+    const E = this.end;
+    const key = [S.x, S.y, E.x, E.y, this.h, r].map((x) => x.toFixed(3)).join(",");
+    if (key === this.key) return;
+    this.key = key;
+    const M = new THREE.Vector3((S.x + E.x) / 2, Math.max(S.y, E.y) + 2 * this.h, S.z);
+    const curve = new THREE.QuadraticBezierCurve3(S.clone(), M, E.clone());
+    this.tube.geometry.dispose();
+    this.tube.geometry = new THREE.TubeGeometry(curve, 32, r, 8, false);
+    const dir = curve.getTangent(1).normalize();
+    this.cone.position.copy(E).addScaledVector(dir, -0.18);
+    this.cone.quaternion.setFromUnitVectors(UP, dir);
+    this.cone.scale.setScalar(r > 0.06 ? 1.35 : 1);
+  }
+  style(color, opacity) {
+    this.mat.color.copy(color);
+    this.mat.opacity = opacity;
+    this.tube.visible = this.cone.visible = opacity > 0.02;
+  }
+  dispose() {
+    scene.remove(this.tube, this.cone);
+    this.tube.geometry.dispose();
+    this.mat.dispose();
+  }
+}
+
+// 一行：一种写法自己的一条链表
+class Lane {
+  constructor(key, y, vals, item) {
+    this.key = key;
+    this.spec = LANES[key];
+    this.y = y;
+    this.vals = vals;
+    this.item = item;
+    this.objs = [];
+    this.labels = [];
+    const n = vals.length;
+    this.xOf = (slot) => (slot - (n - 1) / 2) * SP;
+
+    // self.head：一个只存「指向谁」的小盒子，和节点的 next 是一回事
+    this.headBox = this.makeBox(GEO.head, COL.head, this.xOf(-1) - 0.25, 1.15, 0.85, "self.head", -0.2);
+    this.noneBox = this.makeBox(GEO.none, COL.none, this.xOf(n), 0.6, null, "None", 0);
+
+    this.nodes = vals.map((val) => this.makeNode(val));
+
+    this.arrows = new Map();
+    for (let from = -1; from < n; from++) this.arrows.set(from, new Arrow());
+
+    this.ptrs = this.spec.ptrs.map((p) => {
+      const label = this.label("ptr", "bottom");
+      return { ...p, label, target: new THREE.Vector3(), op: 0, tOp: 0, placed: false };
+    });
+    this.header = this.label("lane", "left");
+    this.crash = this.label("crash", "top");
+    this.crash.set("💥 AttributeError");
+  }
+  label(cls, anchor) {
+    const l = new Label(cls, anchor);
+    this.labels.push(l);
+    return l;
+  }
+  makeBox(geo, color, x, halfW, dotX, text, textX) {
+    const g = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.6 });
+    g.add(new THREE.Mesh(geo, mat));
+    if (dotX !== null) {
+      const dot = new THREE.Mesh(GEO.dot, new THREE.MeshBasicMaterial({ color: COL.arrow }));
+      dot.position.set(dotX, 0, 0.3);
+      g.add(dot);
+    }
+    g.position.set(x, this.y, 0);
+    scene.add(g);
+    this.objs.push(g);
+    const l = this.label("box");
+    l.set(text);
+    return {
+      group: g, halfW, dotX, label: l, textX,
+      pos: g.position, target: new THREE.Vector3(x, this.y, 0), op: 1,
+    };
+  }
+  makeNode(val) {
+    const g = new THREE.Group();
+    const dataMat = new THREE.MeshStandardMaterial({ color: COL.node, roughness: 0.55, transparent: true });
+    const nextMat = new THREE.MeshStandardMaterial({ color: COL.next, roughness: 0.6, transparent: true });
+    const dotMat = new THREE.MeshBasicMaterial({ color: COL.arrow, transparent: true });
+    const data = new THREE.Mesh(GEO.data, dataMat);
+    data.position.x = -0.3;
+    const nx = new THREE.Mesh(GEO.next, nextMat);
+    nx.position.x = 0.6;
+    const dot = new THREE.Mesh(GEO.dot, dotMat);
+    dot.position.set(0.6, 0, 0.3);
+    g.add(data, nx, dot);
+    scene.add(g);
+    this.objs.push(g);
+    const valL = this.label("val");
+    valL.set(esc(val));
+    const nl = this.label("nl");
+    nl.set("next");
+    return {
+      group: g, dataMat, nextMat, dotMat, valL, nl,
+      cmpL: this.label("cmp", "top"), tagL: this.label("tag", "top"),
+      pos: g.position, target: new THREE.Vector3(), op: 1, tOp: 1,
+      color: new THREE.Color(COL.node), tColor: new THREE.Color(COL.node),
+      halfW: 0.9, dotX: 0.6, cmpShow: false, tagShow: false,
+    };
+  }
+
+  apply(s, tidy, instant) {
+    this.s = s;
+    const n = this.vals.length;
+    const slotOf = new Map();
+    let noneSlot = n;
+    if (tidy) {
+      let k = 0;
+      for (let i = s.head, g = 0; i !== null && g < 50; i = s.next[i], g++) slotOf.set(i, k++);
+      noneSlot = k;
+    }
+    const r = /^-?\d+(\.\d+)?$/.test(this.item) ? this.item : `'${this.item}'`;
+    this.nodes.forEach((nd, i) => {
+      const rem = s.removed === i;
+      const slot = slotOf.has(i) ? slotOf.get(i) : i;
+      nd.target.set(this.xOf(slot), this.y + (rem ? -1.9 : 0), 0);
+      nd.tOp = rem ? (tidy ? 0 : 0.65) : 1;
+      const cmp = s.cmp && s.cmp.idx === i ? s.cmp : null;
+      nd.tColor.set(rem ? COL.removed : cmp ? (cmp.ok ? COL.ok : COL.cmp) : COL.node);
+      nd.cmpShow = !!cmp && !rem && !tidy;
+      if (cmp) {
+        nd.cmpL.el.classList.toggle("ok", cmp.ok);
+        nd.cmpL.set(cmp.ok ? `== ${esc(r)} ✓` : `≠ ${esc(r)}`);
+      }
+      nd.tagShow = rem && !tidy;
+      nd.tagL.set(s.wrong ? "被误删 ❌" : "已删除");
+      if (instant) {
+        nd.pos.copy(nd.target);
+        nd.op = nd.tOp;
+        nd.color.copy(nd.tColor);
+      }
+    });
+    this.noneBox.target.set(this.xOf(noneSlot), this.y, 0);
+    if (instant) this.noneBox.pos.copy(this.noneBox.target);
+
+    for (const [from, ar] of this.arrows) {
+      ar.to = from === -1 ? s.head : s.next[from];
+      ar.hl = s.hl === from;
+      ar.dead = from !== -1 && s.removed === from;
+      if (instant) ar.end = null;
+    }
+
+    for (const p of this.ptrs) {
+      const v = tidy ? undefined : s.ptr[p.key];
+      if (v === undefined) { p.tOp = 0; if (instant) p.op = 0; continue; }
+      p.tOp = 1;
+      let text = p.name;
+      if (v === null) {
+        const base = p.role === "prev" ? this.headBox.target : this.noneBox.target;
+        p.target.set(base.x, this.y + 0.6, 0.3);
+        text = `${p.name} = None`;
+      } else {
+        const tg = this.nodes[v].target;
+        p.target.set(tg.x - 0.3, tg.y + 0.62, 0.3);
+      }
+      p.label.set(`<span style="--c:${ROLE[p.role]}">${text}</span>`);
+      if (instant || !p.placed) { p.label.pos.copy(p.target); p.placed = true; }
+      if (instant) p.op = 1;
+    }
+
+    let html = `<span class="t">${this.spec.title}</span>`;
+    if (s.code) html += `<code>${esc(s.code)}</code>`;
+    if (s.status) html += `<span class="st ${s.kind}">${esc(s.status)}</span>`;
+    this.header.set(html);
+    this.header.pos.set(this.xOf(-1) - 1.4, this.y + 2.35, 0);
+  }
+
+  update(k, time) {
+    if (!this.s) return;
+    this.nodes.forEach((nd) => {
+      nd.pos.lerp(nd.target, k);
+      nd.op += (nd.tOp - nd.op) * k;
+      nd.color.lerp(nd.tColor, k);
+      nd.dataMat.color.copy(nd.color);
+      nd.dataMat.opacity = nd.nextMat.opacity = nd.dotMat.opacity = nd.op;
+      nd.group.visible = nd.op > 0.02;
+    });
+    this.noneBox.pos.lerp(this.noneBox.target, k);
+
+    const pulse = 0.5 + 0.5 * Math.sin(time * 6);
+    const hlColor = new THREE.Color(COL.hl).lerp(new THREE.Color(0xffd0d0), 0.45 * pulse);
+    for (const [from, ar] of this.arrows) {
+      const src = from === -1 ? this.headBox : this.nodes[from];
+      const tgt = ar.to === null ? this.noneBox : this.nodes[ar.to];
+      const S = new THREE.Vector3(src.pos.x + src.dotX, src.pos.y, 0.3);
+      const E = new THREE.Vector3(tgt.pos.x - tgt.halfW - 0.04, tgt.pos.y, 0.3);
+      const dx = E.x - S.x;
+      const hT = dx > SP * 1.2 ? 1.3 : Math.abs(E.y - S.y) > 0.5 ? 0.3 : 0;
+      ar.update(S, E, hT, k, ar.hl ? 0.085 : 0.042);
+      const srcOp = from === -1 ? 1 : this.nodes[from].op;
+      if (ar.hl) ar.style(hlColor, 1);
+      else if (ar.dead) ar.style(new THREE.Color(COL.dead), srcOp * 0.75);
+      else ar.style(new THREE.Color(COL.arrow), srcOp);
+    }
+
+    for (const p of this.ptrs) {
+      p.label.pos.lerp(p.target, k);
+      p.op += (p.tOp - p.op) * k;
+      p.label.opacity = p.op;
+    }
+  }
+
+  placeLabels() {
+    const box = (b) => {
+      b.label.pos.set(b.pos.x + b.textX, b.pos.y, 0.3);
+      b.label.place();
+    };
+    box(this.headBox);
+    box(this.noneBox);
+    this.nodes.forEach((nd) => {
+      nd.valL.pos.set(nd.pos.x - 0.3, nd.pos.y, 0.3);
+      nd.nl.pos.set(nd.pos.x + 0.6, nd.pos.y - 0.38, 0.3);
+      nd.cmpL.pos.set(nd.pos.x - 0.3, nd.pos.y - 0.72, 0.3);
+      nd.tagL.pos.set(nd.pos.x, nd.pos.y - 0.72, 0.3);
+      nd.valL.opacity = nd.nl.opacity = nd.op;
+      nd.cmpL.opacity = nd.cmpShow ? 1 : 0;
+      nd.tagL.opacity = nd.tagShow ? Math.min(1, nd.op * 1.4) : 0;
+      [nd.valL, nd.nl, nd.cmpL, nd.tagL].forEach((l) => l.place());
+    });
+    this.ptrs.forEach((p) => p.label.place());
+    this.header.place();
+    this.crash.pos.set(this.noneBox.pos.x, this.y - 0.7, 0.3);
+    this.crash.opacity = this.s && this.s.crash ? 1 : 0;
+    this.crash.place();
+  }
+
+  dispose() {
+    this.objs.forEach((g) => {
+      scene.remove(g);
+      g.traverse((o) => o.material && o.material.dispose());
+    });
+    this.arrows.forEach((a) => a.dispose());
+    this.labels.forEach((l) => l.remove());
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 界面和播放
+// ---------------------------------------------------------------------------
+let vals = [], item = "", steps = [], stepIdx = 0, lanes = [];
+
+function fit() {
+  stageW = stage.clientWidth;
+  stageH = stage.clientHeight;
+  renderer.setSize(stageW, stageH);
+  const n = Math.max(vals.length, 4);
+  const needW = (n + 2) * SP + 2.6;
+  const needH = lanes.length * LANE_GAP + 0.4;
+  const aspect = stageW / stageH;
+  let hw = needW / 2;
+  let hh = needH / 2;
+  if (hw / hh > aspect) hh = hw / aspect;
+  else hw = hh * aspect;
+  Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh });
+  camera.updateProjectionMatrix();
+  labelsEl.style.setProperty("--u", `${(stageH / (2 * hh)).toFixed(2)}px`);
+}
+
+function reset() {
+  lanes.forEach((l) => l.dispose());
+  vals = $("list").value.split(/[,，\s]+/).map((x) => x.trim()).filter(Boolean).slice(0, 8);
+  item = $("item").value.trim();
+  const withC = $("showC").checked;
+  steps = simulate(vals, item, withC);
+  stepIdx = 0;
+  const keys = withC ? ["A", "B", "C"] : ["A", "B"];
+  lanes = keys.map((k, i) => new Lane(k, ((keys.length - 1) / 2 - i) * LANE_GAP, vals, item));
+  fit();
+  show(true);
+}
+
+function show(instant = false) {
+  const s = steps[stepIdx];
+  lanes.forEach((l) => l.apply(s.lanes[l.key], s.tidy, instant));
+  $("msg").textContent = s.caption;
+  $("counter").textContent = `${stepIdx + 1} / ${steps.length}`;
+}
+
+let playing = false, acc = 0;
+function setPlaying(p) {
+  playing = p;
+  acc = 0;
+  $("play").textContent = playing ? "暂停" : "自动播放";
+}
+function step(d) {
+  const ni = Math.max(0, Math.min(steps.length - 1, stepIdx + d));
+  if (ni === stepIdx) { setPlaying(false); return; }
+  stepIdx = ni;
+  show();
+}
+
+$("reset").onclick = () => { setPlaying(false); reset(); };
+["list", "item", "showC"].forEach((id) => { $(id).onchange = () => { setPlaying(false); reset(); }; });
+$("next").onclick = () => { setPlaying(false); step(1); };
+$("prev").onclick = () => { setPlaying(false); step(-1); };
+$("play").onclick = () => {
+  if (!playing && stepIdx === steps.length - 1) { stepIdx = 0; show(); }
+  setPlaying(!playing);
+};
+$("codeBtn").onclick = () => { $("codePanel").hidden = !$("codePanel").hidden; };
+window.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") { setPlaying(false); step(1); }
+  if (e.key === "ArrowLeft") { setPlaying(false); step(-1); }
+  if (e.key === " ") { e.preventDefault(); $("play").click(); }
+});
+window.addEventListener("resize", fit);
+
+// 网址参数可以直接打开某种情况，比如 ?list=1,2,3&item=3&c=1&step=5
+const q = new URLSearchParams(location.search);
+if (q.has("list")) $("list").value = q.get("list");
+if (q.has("item")) $("item").value = q.get("item");
+if (q.get("c") === "1") $("showC").checked = true;
+reset();
+if (q.has("step")) {
+  stepIdx = Math.min(steps.length - 1, Math.max(0, +q.get("step") - 1));
+  show(true);
+}
+
+const clock = new THREE.Clock();
+function tick() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  const k = 1 - Math.exp(-dt * 5);
+  if (playing) {
+    acc += dt * 1000;
+    if (acc > 3200) { acc = 0; step(1); }
+  }
+  const time = clock.elapsedTime;
+  lanes.forEach((l) => l.update(k, time));
+  renderer.render(scene, camera);
+  lanes.forEach((l) => l.placeLabels());
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>

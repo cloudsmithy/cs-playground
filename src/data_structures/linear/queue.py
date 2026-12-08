@@ -17,10 +17,8 @@
 """
 
 
-class Queue[T]:
+class Queue:
     """队列（先进先出，FIFO）：在队尾添加元素，从队头移除元素。
-
-    T 是元素类型，比如 Queue[int]。
 
     实现方式按书上的写法：底层用 Python 列表，列表头部（下标 0）当队尾，
     列表末尾当队头。
@@ -32,18 +30,18 @@ class Queue[T]:
     - isEmpty / size：O(1)
     """
 
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空队列。"""
-        self.items: list[T] = []
+        self.items = []
 
-    def enqueue(self, item: T) -> None:
+    def enqueue(self, item):
         """在队尾添加一个元素，不返回任何值。
 
         :param item: 要入队的元素
         """
         self.items.insert(0, item)
 
-    def dequeue(self) -> T:
+    def dequeue(self):
         """从队头移除一个元素并返回它，会修改队列的内容。
 
         :return: 被移除的队头元素
@@ -51,14 +49,14 @@ class Queue[T]:
         """
         return self.items.pop()
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """检查队列是否为空。
 
         :return: 布尔值，为空返回 True，否则返回 False
         """
         return not self.items
 
-    def size(self) -> int:
+    def size(self):
         """返回队列中元素的数目。
 
         :return: 整数，元素个数

@@ -20,24 +20,21 @@
 AVL 树和红黑树等平衡树的基础。
 """
 
-from data_structures.comparable import Comparable
 
-
-class TreeNode[K: Comparable, V]:
+class TreeNode:
     """二叉搜索树的节点：存键、值，以及左子节点、右子节点和父节点的引用。
 
     有父节点的引用，删除节点和 AVL 树旋转时才能往上走。
-    K 是键的类型，上界是 Comparable；V 是值的类型。
     """
 
     def __init__(
         self,
-        key: K,
-        val: V,
-        left: "TreeNode[K, V] | None" = None,
-        right: "TreeNode[K, V] | None" = None,
-        parent: "TreeNode[K, V] | None" = None,
-    ) -> None:
+        key,
+        val,
+        left=None,
+        right=None,
+        parent=None,
+    ):
         """创建一个节点。
 
         :param key: 键
@@ -47,49 +44,49 @@ class TreeNode[K: Comparable, V]:
         :param parent: 父节点，默认没有（即根节点）
         """
 
-    def hasLeftChild(self) -> bool:
+    def hasLeftChild(self):
         """是否有左子节点。
 
         :return: 布尔值
         """
 
-    def hasRightChild(self) -> bool:
+    def hasRightChild(self):
         """是否有右子节点。
 
         :return: 布尔值
         """
 
-    def isLeftChild(self) -> bool:
+    def isLeftChild(self):
         """自己是不是父节点的左子节点。
 
         :return: 布尔值，根节点返回 False
         """
 
-    def isRightChild(self) -> bool:
+    def isRightChild(self):
         """自己是不是父节点的右子节点。
 
         :return: 布尔值，根节点返回 False
         """
 
-    def isRoot(self) -> bool:
+    def isRoot(self):
         """是不是根节点（没有父节点）。
 
         :return: 布尔值
         """
 
-    def isLeaf(self) -> bool:
+    def isLeaf(self):
         """是不是叶子节点（没有子节点）。
 
         :return: 布尔值
         """
 
-    def hasAnyChildren(self) -> bool:
+    def hasAnyChildren(self):
         """是否至少有一个子节点。
 
         :return: 布尔值
         """
 
-    def hasBothChildren(self) -> bool:
+    def hasBothChildren(self):
         """是否左右子节点都有。
 
         :return: 布尔值
@@ -97,11 +94,11 @@ class TreeNode[K: Comparable, V]:
 
     def replaceNodeData(
         self,
-        key: K,
-        value: V,
-        lc: "TreeNode[K, V] | None",
-        rc: "TreeNode[K, V] | None",
-    ) -> None:
+        key,
+        value,
+        lc,
+        rc,
+    ):
         """整体替换节点的键、值和左右子节点，并把新子节点的父节点指向自己，不返回任何值。
 
         :param key: 新的键
@@ -111,58 +108,57 @@ class TreeNode[K: Comparable, V]:
         """
 
 
-class BinarySearchTree[K: Comparable, V]:
+class BinarySearchTree:
     """二叉搜索树：按键的大小组织节点，实现映射 ADT。
 
-    K 是键的类型，上界是 Comparable：键之间要能用 ``<`` 比较大小；V 是值的类型。
-    比如 BinarySearchTree[int, str]。
+    键之间要能用 ``<`` 比较大小。
     """
 
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一棵空的二叉搜索树。"""
 
-    def put(self, key: K, val: V) -> None:
+    def put(self, key, val):
         """加入一个键值对，键已存在就用新值替换，不返回任何值。
 
         :param key: 键
         :param val: 值
         """
 
-    def get(self, key: K) -> V | None:
+    def get(self, key):
         """返回键对应的值。
 
         :param key: 要查找的键
         :return: 键对应的值，键不存在返回 None
         """
 
-    def __getitem__(self, key: K) -> V | None:
+    def __getitem__(self, key):
         """支持 ``tree[key]`` 取值，和 ``get`` 一样。
 
         :param key: 要查找的键
         :return: 键对应的值，键不存在返回 None
         """
 
-    def __setitem__(self, key: K, val: V) -> None:
+    def __setitem__(self, key, val):
         """支持 ``tree[key] = val`` 赋值，和 ``put`` 一样。
 
         :param key: 键
         :param val: 值
         """
 
-    def __delitem__(self, key: K) -> None:
+    def __delitem__(self, key):
         """支持 ``del tree[key]`` 删除键值对。
 
         :param key: 要删除的键
         :raises KeyError: 键不存在时
         """
 
-    def __len__(self) -> int:
+    def __len__(self):
         """支持 ``len(tree)``，返回键值对的数目。
 
         :return: 整数，键值对数目
         """
 
-    def __contains__(self, key: object) -> bool:
+    def __contains__(self, key):
         """支持 ``key in tree``，检查是否有这个键。
 
         :param key: 要检查的键

@@ -30,28 +30,25 @@ Java 的 ArrayList、C++ 的 vector 都是它。
 """
 
 
-class ArrayList[T]:
-    """动态数组：底层是固定长度的数组，装满时自动扩容。
+class ArrayList:
+    """动态数组：底层是固定长度的数组，装满时自动扩容。"""
 
-    T 是元素类型，比如 ArrayList[int]。
-    """
-
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空的动态数组。"""
 
-    def size(self) -> int:
+    def size(self):
         """返回元素个数。
 
         :return: 整数，元素个数
         """
 
-    def capacity(self) -> int:
+    def capacity(self):
         """返回当前容量，也就是底层数组的长度。
 
         :return: 整数，容量
         """
 
-    def get(self, index: int) -> T:
+    def get(self, index):
         """返回下标 index 的元素。
 
         :param index: 下标，从 0 开始
@@ -59,7 +56,7 @@ class ArrayList[T]:
         :raises IndexError: 下标越界时
         """
 
-    def set(self, index: int, item: T) -> None:
+    def set(self, index, item):
         """把下标 index 的元素改成 item，不返回任何值。
 
         :param index: 下标，从 0 开始
@@ -67,13 +64,13 @@ class ArrayList[T]:
         :raises IndexError: 下标越界时
         """
 
-    def append(self, item: T) -> None:
+    def append(self, item):
         """在末尾添加一个元素，装满时先扩容，不返回任何值。
 
         :param item: 要添加的元素
         """
 
-    def insert(self, index: int, item: T) -> None:
+    def insert(self, index, item):
         """在下标 index 处插入元素，原来 index 及之后的元素往后挪一位，不返回任何值。
 
         :param index: 插入的位置，0 到 size()（含，等于 size() 时就是 append）
@@ -81,7 +78,7 @@ class ArrayList[T]:
         :raises IndexError: 下标越界时
         """
 
-    def pop(self, index: int | None = None) -> T:
+    def pop(self, index=None):
         """移除并返回下标 index 的元素，后面的元素往前挪一位。
 
         不传 index 时移除最后一个。
@@ -91,16 +88,16 @@ class ArrayList[T]:
         :raises IndexError: 数组为空或下标越界时
         """
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """检查是否为空。
 
         :return: 布尔值，为空返回 True，否则返回 False
         """
 
-    def extendCapacity(self) -> None:
+    def extendCapacity(self):
         """扩容：申请一个更大的底层数组，把现有元素搬过去，不返回任何值。"""
 
-    def toList(self) -> list[T]:
+    def toList(self):
         """把有效元素按顺序复制成一个新的 Python 列表。
 
         :return: 新列表，修改它不影响本数组

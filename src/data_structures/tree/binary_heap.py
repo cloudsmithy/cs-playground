@@ -20,52 +20,49 @@ insert / delMin 是 O(log n)，findMin 是 O(1)，buildHeap 是 O(n)。
 常见用途：优先队列、堆排序、Top K、Dijkstra 最短路径、合并 K 个有序列表。
 """
 
-from data_structures.comparable import Comparable
 
-
-class BinaryHeap[T: Comparable]:
+class BinaryHeap:
     """最小二叉堆：根是最小的元素。
 
-    T 是元素类型，上界是 Comparable：元素之间要能用 ``<`` 比较大小，
-    比如 BinaryHeap[int]。
+    元素之间要能用 ``<`` 比较大小。
     """
 
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空二叉堆。"""
 
-    def insert(self, k: T) -> None:
+    def insert(self, k):
         """加入一个元素，并保持堆的有序性，不返回任何值。
 
         :param k: 要加入的元素
         """
 
-    def findMin(self) -> T:
+    def findMin(self):
         """返回最小的元素，但不移除。
 
         :return: 最小的元素
         :raises IndexError: 堆为空时
         """
 
-    def delMin(self) -> T:
+    def delMin(self):
         """移除并返回最小的元素，并保持堆的有序性。
 
         :return: 被移除的最小元素
         :raises IndexError: 堆为空时
         """
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """检查堆是否为空。
 
         :return: 布尔值，为空返回 True，否则返回 False
         """
 
-    def size(self) -> int:
+    def size(self):
         """返回堆中元素的数目。
 
         :return: 整数，元素个数
         """
 
-    def buildHeap(self, alist: list[T]) -> None:
+    def buildHeap(self, alist):
         """用一个列表的全部元素重新建堆，原有内容会被替换，不返回任何值。
 
         :param alist: 用来建堆的元素

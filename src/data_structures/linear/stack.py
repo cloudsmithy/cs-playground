@@ -19,10 +19,8 @@
 """
 
 
-class Stack[T]:
+class Stack:
     """基于 Python 列表实现的栈（后进先出，LIFO）。
-
-    T 是元素类型，比如 Stack[int]。
 
     实现方式按书上的写法：底层用 Python 列表，列表末尾当栈顶。
 
@@ -33,18 +31,18 @@ class Stack[T]:
     - isEmpty / size：O(1)
     """
 
-    def __init__(self) -> None:
+    def __init__(self):
         """初始化一个空栈。"""
-        self.items: list[T] = []
+        self.items = []
 
-    def push(self, item: T) -> None:
+    def push(self, item):
         """将元素压入栈顶，不返回任何值。
 
         :param item: 要入栈的元素
         """
         self.items.append(item)
 
-    def pop(self) -> T:
+    def pop(self):
         """移除并返回栈顶元素。
 
         :return: 被移除的栈顶元素
@@ -52,7 +50,7 @@ class Stack[T]:
         """
         return self.items.pop()
 
-    def peek(self) -> T:
+    def peek(self):
         """查看栈顶元素，但不移除。
 
         :return: 栈顶元素
@@ -60,14 +58,14 @@ class Stack[T]:
         """
         return self.items[-1]
 
-    def isEmpty(self) -> bool:
+    def isEmpty(self):
         """判断栈是否为空。
 
         :return: 为空返回 True，否则返回 False
         """
         return not self.items
 
-    def size(self) -> int:
+    def size(self):
         """返回栈中元素的个数。
 
         :return: 元素个数

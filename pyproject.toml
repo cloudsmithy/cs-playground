@@ -1,7 +1,7 @@
 [project]
-name = "python-cs"
+name = "cs-playground"
 version = "0.1.0"
-description = "用 Python 手写数据结构与经典算法，按《Python数据结构与算法分析》的章节组织"
+description = "学习笔记：用 Python 手写数据结构与经典算法（按《Python数据结构与算法分析》和《Hello 算法》的章节），加上 Go Tour 的中文手把手教程"
 readme = "README.md"
 authors = [
     { name = "cloudsmithy", email = "deep.work.max@gmail.com" }
@@ -15,7 +15,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "mypy>=2.4.1",
     "pre-commit>=4.7.0",
     "pytest>=9.2.0",
     "ruff>=0.17.6",
@@ -38,12 +37,3 @@ select = ["E", "W", "F", "C90", "B", "I", "UP"]
 
 [tool.ruff.lint.mccabe]
 max-complexity = 10
-
-[tool.mypy]
-# 类型检查：strict 要求所有函数的参数和返回值都有注解
-strict = true
-files = ["src", "tests"]
-mypy_path = "src"
-explicit_package_bases = true
-# 练习骨架的方法体只有 docstring，不报"缺少 return"；写了实现的照常检查
-disable_error_code = ["empty-body"]

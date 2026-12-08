@@ -18,57 +18,54 @@
 """
 
 
-class HashTable[K, V]:
-    """散列表：用散列函数把键映射到槽位，实现映射 ADT。
+class HashTable:
+    """散列表：用散列函数把键映射到槽位，实现映射 ADT。"""
 
-    K 是键的类型，V 是值的类型，比如 HashTable[int, str]。
-    """
-
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空散列表。"""
 
-    def put(self, key: K, val: V) -> None:
+    def put(self, key, val):
         """加入一个键值对，键已存在就用新值替换，不返回任何值。
 
         :param key: 键
         :param val: 值
         """
 
-    def get(self, key: K) -> V | None:
+    def get(self, key):
         """返回键对应的值。
 
         :param key: 要查找的键
         :return: 键对应的值，键不存在返回 None
         """
 
-    def __getitem__(self, key: K) -> V | None:
+    def __getitem__(self, key):
         """支持 ``table[key]`` 取值，和 ``get`` 一样。
 
         :param key: 要查找的键
         :return: 键对应的值，键不存在返回 None
         """
 
-    def __setitem__(self, key: K, val: V) -> None:
+    def __setitem__(self, key, val):
         """支持 ``table[key] = val`` 赋值，和 ``put`` 一样。
 
         :param key: 键
         :param val: 值
         """
 
-    def __delitem__(self, key: K) -> None:
+    def __delitem__(self, key):
         """支持 ``del table[key]`` 删除键值对。
 
         :param key: 要删除的键
         :raises KeyError: 键不存在时
         """
 
-    def __len__(self) -> int:
+    def __len__(self):
         """支持 ``len(table)``，返回键值对的数目。
 
         :return: 整数，键值对数目
         """
 
-    def __contains__(self, key: object) -> bool:
+    def __contains__(self, key):
         """支持 ``key in table``，检查是否有这个键。
 
         :param key: 要检查的键

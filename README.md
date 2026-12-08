@@ -1,6 +1,11 @@
-# python-cs
+# cs-playground
 
-用 Python 手写数据结构和经典算法，再加上自己的练习题，用来学习。
+学习笔记，分两部分：
+
+1. **Python：数据结构与算法**。用 Python 手写数据结构和经典算法，再加上自己的练习题，按《Python数据结构与算法分析》和《Hello 算法》的章节组织。下面「目录」到「约定」都是这一部分。
+2. **Go：Go Tour 中文手把手教程**。在 [go/](go/README.md) 目录，跟着官方 [A Tour of Go](https://go.dev/tour) 一页一页学，带示例和练习骨架，见[下面](#go-tour-中文教程)。
+
+Python 部分：
 
 - 参考书：
   - Miller、Ranum 的《Python数据结构与算法分析》（*Problem Solving with Algorithms and Data Structures using Python*）：方法名、参数、返回值按书上的抽象数据类型（ADT）定义来写，目录也按它的章节分。
@@ -36,6 +41,8 @@ docs/
   review.md          复习：第一次写得不好的操作、反复犯的错、变形练习进度
   further-reading/   拓展阅读
   practice/          多加练习：第一次没写好、要复习的
+  visualizations/    动画演示（three.js），路径和 src/ 对应
+go/                  Go 部分：Go Tour 中文教程
 ```
 
 ## 进度
@@ -62,7 +69,18 @@ docs/
 
 ### 算法
 
-`src/algorithms/` 的各章目录已建好，算法还没开始写。每个子包的 `__init__.py` 里列了书上这一章的算法，可以当待办清单。
+| 分类 | 算法 | 文件 | 状态 |
+|---|---|---|---|
+| 递归（第 4 章） | 列表求和 listsum | `recursion/list_sum.py` | 接口已定，待实现 |
+| | 整数转任意进制字符串 toStr、toStrStack | `recursion/to_str.py` | 接口已定，待实现 |
+| | 螺旋线 drawSpiral（turtle） | `recursion/spiral.py` | 接口已定，待实现 |
+| | 分形树 tree（turtle） | `recursion/fractal_tree.py` | 接口已定，待实现 |
+| | 谢尔平斯基三角形 sierpinski（turtle） | `recursion/sierpinski.py` | 接口已定，待实现 |
+| | 汉诺塔 moveTower | `recursion/hanoi.py` | 接口已定，待实现 |
+| | 探索迷宫 searchFrom、Maze（turtle） | `recursion/maze.py` | 接口已定，待实现 |
+| | 找零问题 recMC、recDC、dpMakeChange | `recursion/make_change.py` | 接口已定，待实现 |
+
+文件路径都在 `src/algorithms/` 下。其他章节的目录已建好，还没开始写，每个子包的 `__init__.py` 里列了书上这一章的算法，可以当待办清单。
 
 ## 文档
 
@@ -75,6 +93,21 @@ docs/
 - [复习](docs/review.md)：第一次写得不好的操作，每条写清错在哪、要记住什么，带复习和练习的进度勾选框。
 - 多加练习：第一次没写好、要复习的操作，附变形题。只有题目和提示，不给答案。
   - [无序列表（链表）](docs/practice/data_structures/linear/unordered_list.md)：remove、insert
+
+## Go Tour 中文教程
+
+在 [go/tour/](go/tour/README.md)，章节和官方 Tour 一致。每章一个目录：`README.md` 是讲解（每页一节，带「和 Python 比」），`example_test.go` 是能跑的示例，练习文件只有签名，自己实现、自己写测试。
+
+| 章 | 内容 | 练习 |
+|---|---|---|
+| 1 [基础](go/tour/basics/README.md) | 包、变量和函数 | 无 |
+| 2 [流程控制](go/tour/flowcontrol/README.md) | for、if、switch、defer | 1 道 |
+| 3 [更多类型](go/tour/moretypes/README.md) | 指针、结构体、切片、映射、闭包 | 3 道 |
+| 4 [方法和接口](go/tour/methods/README.md) | 接收者、接口、错误、Reader、图像 | 5 道 |
+| 5 [泛型](go/tour/generics/README.md) | 类型参数、泛型类型 | 1 道 |
+| 6 [并发](go/tour/concurrency/README.md) | goroutine、channel、select、互斥锁 | 2 道 |
+
+练习进度见 [go/tour/README.md](go/tour/README.md#练习进度)。
 
 ## 上手
 
@@ -89,7 +122,17 @@ uv run ruff format .               # 格式化
 uv run mypy                        # 类型检查（strict 模式）
 ```
 
+Go 部分需要 Go 1.25，在 `go/` 目录里跑：
+
+```bash
+go test ./...                      # 跑全部测试和示例
+go vet ./...                       # 静态检查
+gofmt -l .                         # 列出没格式化的文件
+```
+
 ## 约定
+
+Python 部分的约定（Go 部分见 [go/README.md](go/README.md#约定)）：
 
 - **命名**：方法名跟书上一致，比如 `isEmpty`、`size`、`enqueue`，不改成 `is_empty`。
 - **返回值**：

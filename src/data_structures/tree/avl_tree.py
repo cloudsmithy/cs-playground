@@ -19,31 +19,27 @@ AVL 树给每个节点记一个平衡因子（左子树高度减右子树高度�
 标准库没有平衡树，实际项目里常用红黑树（插入删除时旋转更少）。
 """
 
-from data_structures.comparable import Comparable
-from data_structures.tree.binary_search_tree import BinarySearchTree, TreeNode
+from data_structures.tree.binary_search_tree import BinarySearchTree
 
 
-class AVLTree[K: Comparable, V](BinarySearchTree[K, V]):
-    """AVL 树：在二叉搜索树的基础上，插入和删除后自动旋转保持平衡。
+class AVLTree(BinarySearchTree):
+    """AVL 树：在二叉搜索树的基础上，插入和删除后自动旋转保持平衡。"""
 
-    K 是键的类型，上界是 Comparable；V 是值的类型。比如 AVLTree[int, str]。
-    """
-
-    def put(self, key: K, val: V) -> None:
+    def put(self, key, val):
         """加入一个键值对，键已存在就用新值替换，然后做平衡调整，不返回任何值。
 
         :param key: 键
         :param val: 值
         """
 
-    def __delitem__(self, key: K) -> None:
+    def __delitem__(self, key):
         """支持 ``del tree[key]`` 删除键值对，然后做平衡调整。
 
         :param key: 要删除的键
         :raises KeyError: 键不存在时
         """
 
-    def updateBalance(self, node: TreeNode[K, V]) -> None:
+    def updateBalance(self, node):
         """新节点插入后，从它开始往上更新各祖先的平衡因子，遇到失衡就调用 rebalance。
 
         平衡因子 = 左子树高度 - 右子树高度，存在节点上（书上叫 ``balanceFactor``），
@@ -52,7 +48,7 @@ class AVLTree[K: Comparable, V](BinarySearchTree[K, V]):
         :param node: 刚插入的节点
         """
 
-    def rotateLeft(self, rotRoot: TreeNode[K, V]) -> None:
+    def rotateLeft(self, rotRoot):
         """以 rotRoot 为根左旋：它的右子节点升上来当新根，并更新两者的平衡因子。
 
         用于右子树太高的情况。不返回任何值。
@@ -60,7 +56,7 @@ class AVLTree[K: Comparable, V](BinarySearchTree[K, V]):
         :param rotRoot: 旋转前子树的根
         """
 
-    def rotateRight(self, rotRoot: TreeNode[K, V]) -> None:
+    def rotateRight(self, rotRoot):
         """以 rotRoot 为根右旋：它的左子节点升上来当新根，并更新两者的平衡因子。
 
         用于左子树太高的情况。不返回任何值。
@@ -68,7 +64,7 @@ class AVLTree[K: Comparable, V](BinarySearchTree[K, V]):
         :param rotRoot: 旋转前子树的根
         """
 
-    def rebalance(self, node: TreeNode[K, V]) -> None:
+    def rebalance(self, node):
         """让失衡的 node 重新平衡，不返回任何值。
 
         右重时：右子节点左重就先对它右旋，再对 node 左旋；否则直接左旋。

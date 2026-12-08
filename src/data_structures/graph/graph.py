@@ -21,38 +21,35 @@ Dijkstra 最短路径、Prim 最小生成树。
 """
 
 
-class Vertex[K]:
-    """图中的一个顶点：记录自己的键，以及连向哪些邻居、每条边的权重。
+class Vertex:
+    """图中的一个顶点：记录自己的键，以及连向哪些邻居、每条边的权重。"""
 
-    K 是顶点键的类型，比如 Vertex[str]。
-    """
-
-    def __init__(self, key: K) -> None:
+    def __init__(self, key):
         """创建一个没有邻居的顶点。
 
         :param key: 顶点的键
         """
 
-    def addNeighbor(self, nbr: "Vertex[K]", weight: float = 0) -> None:
+    def addNeighbor(self, nbr, weight=0):
         """加入一条从本顶点到 nbr 的边，不返回任何值。
 
         :param nbr: 邻居顶点
         :param weight: 边的权重，默认 0
         """
 
-    def getConnections(self) -> "list[Vertex[K]]":
+    def getConnections(self):
         """返回本顶点连向的所有邻居顶点。
 
         :return: 邻居顶点的列表
         """
 
-    def getId(self) -> K:
+    def getId(self):
         """返回本顶点的键。
 
         :return: 顶点的键
         """
 
-    def getWeight(self, nbr: "Vertex[K]") -> float:
+    def getWeight(self, nbr):
         """返回从本顶点到 nbr 的边的权重。
 
         :param nbr: 邻居顶点
@@ -61,30 +58,27 @@ class Vertex[K]:
         """
 
 
-class Graph[K]:
-    """有向图：用邻接表保存所有顶点和边。
+class Graph:
+    """有向图：用邻接表保存所有顶点和边。"""
 
-    K 是顶点键的类型，比如 Graph[str]。
-    """
-
-    def __init__(self) -> None:
+    def __init__(self):
         """创建一个空图。"""
 
-    def addVertex(self, key: K) -> Vertex[K]:
+    def addVertex(self, key):
         """加入一个顶点。
 
         :param key: 顶点的键
         :return: 新建的顶点
         """
 
-    def getVertex(self, vertKey: K) -> Vertex[K] | None:
+    def getVertex(self, vertKey):
         """按键找到顶点。
 
         :param vertKey: 顶点的键
         :return: 对应的顶点，没有返回 None
         """
 
-    def addEdge(self, fromVert: K, toVert: K, weight: float = 0) -> None:
+    def addEdge(self, fromVert, toVert, weight=0):
         """加入一条从 fromVert 到 toVert 的有向边，顶点不存在时会先加入，不返回任何值。
 
         :param fromVert: 起点的键
@@ -92,13 +86,13 @@ class Graph[K]:
         :param weight: 边的权重，默认 0
         """
 
-    def getVertices(self) -> list[K]:
+    def getVertices(self):
         """返回图中所有顶点的键。
 
         :return: 顶点键的列表
         """
 
-    def __contains__(self, vertKey: object) -> bool:
+    def __contains__(self, vertKey):
         """支持 ``vertKey in graph``，检查图里是否有这个顶点。
 
         :param vertKey: 顶点的键

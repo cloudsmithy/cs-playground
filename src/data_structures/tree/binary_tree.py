@@ -19,49 +19,46 @@
 """
 
 
-class BinaryTree[T]:
-    """二叉树：根节点存一个值，左右各挂一棵子树（可以为空）。
+class BinaryTree:
+    """二叉树：根节点存一个值，左右各挂一棵子树（可以为空）。"""
 
-    T 是节点值的类型，比如 BinaryTree[str]。
-    """
-
-    def __init__(self, rootObj: T) -> None:
+    def __init__(self, rootObj):
         """创建一棵只有根节点的二叉树。
 
         :param rootObj: 根节点的值
         """
 
-    def insertLeft(self, newNode: T) -> None:
+    def insertLeft(self, newNode):
         """插入一个新的左子节点，原来的左子树挂到新节点的左边，不返回任何值。
 
         :param newNode: 新左子节点的值
         """
 
-    def insertRight(self, newNode: T) -> None:
+    def insertRight(self, newNode):
         """插入一个新的右子节点，原来的右子树挂到新节点的右边，不返回任何值。
 
         :param newNode: 新右子节点的值
         """
 
-    def getLeftChild(self) -> "BinaryTree[T] | None":
+    def getLeftChild(self):
         """返回左子树。
 
         :return: 左子树，没有返回 None
         """
 
-    def getRightChild(self) -> "BinaryTree[T] | None":
+    def getRightChild(self):
         """返回右子树。
 
         :return: 右子树，没有返回 None
         """
 
-    def setRootVal(self, obj: T) -> None:
+    def setRootVal(self, obj):
         """设置根节点的值，不返回任何值。
 
         :param obj: 新的值
         """
 
-    def getRootVal(self) -> T:
+    def getRootVal(self):
         """返回根节点的值。
 
         :return: 根节点的值

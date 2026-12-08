@@ -34,3 +34,9 @@ htmlcov/
 .claude/
 # macOS Finder 生成的元数据文件
 .DS_Store
+
+# ---------- Go ----------
+# go test -c 生成的测试二进制
+*.test
+# go test -coverprofile 生成的覆盖率文件
+coverage.out

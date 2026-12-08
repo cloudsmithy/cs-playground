@@ -25,71 +25,68 @@
 """
 
 
-class ArrayBinaryTree[T]:
-    """用层序列表表示的二叉树：下标 i 的子节点在 2i + 1 和 2i + 2。
+class ArrayBinaryTree:
+    """用层序列表表示的二叉树：下标 i 的子节点在 2i + 1 和 2i + 2。"""
 
-    T 是节点值的类型，比如 ArrayBinaryTree[int]。
-    """
-
-    def __init__(self, arr: list[T | None]) -> None:
+    def __init__(self, arr):
         """用层序列表创建二叉树，空位置用 None 表示。
 
         :param arr: 按层序排列的节点值
         """
 
-    def size(self) -> int:
+    def size(self):
         """返回列表长度，包括 None 空位。
 
         :return: 整数，列表长度
         """
 
-    def val(self, i: int) -> T | None:
+    def val(self, i):
         """返回下标 i 的节点值。
 
         :param i: 节点下标
         :return: 节点值；下标越界或该位置为空返回 None（书上的定义）
         """
 
-    def left(self, i: int) -> int | None:
+    def left(self, i):
         """返回下标 i 的左子节点下标。
 
         :param i: 节点下标
         :return: 左子节点下标 2i + 1；超出列表范围返回 None
         """
 
-    def right(self, i: int) -> int | None:
+    def right(self, i):
         """返回下标 i 的右子节点下标。
 
         :param i: 节点下标
         :return: 右子节点下标 2i + 2；超出列表范围返回 None
         """
 
-    def parent(self, i: int) -> int | None:
+    def parent(self, i):
         """返回下标 i 的父节点下标。
 
         :param i: 节点下标
         :return: 父节点下标 (i - 1) // 2；根节点返回 None
         """
 
-    def levelOrder(self) -> list[T]:
+    def levelOrder(self):
         """层序遍历：从上到下、从左到右，跳过空位。
 
         :return: 节点值的列表
         """
 
-    def preOrder(self) -> list[T]:
+    def preOrder(self):
         """前序遍历：根、左、右。
 
         :return: 节点值的列表
         """
 
-    def inOrder(self) -> list[T]:
+    def inOrder(self):
         """中序遍历：左、根、右。
 
         :return: 节点值的列表
         """
 
-    def postOrder(self) -> list[T]:
+    def postOrder(self):
         """后序遍历：左、右、根。
 
         :return: 节点值的列表
