@@ -35,7 +35,6 @@
 | 循环里忘了往后走 | `index`、`remove` | 没 return 的每一轮，最后都要 `current = current.next` |
 | 改头节点的情况忘了 `self.head` | `add`、`remove`、`insert` | 头节点前面没有节点，要改的是 `self.head` |
 | 空列表没考虑 | `add`、`append`、`size` | 每个操作写完先想 `self.head is None` 时会怎样 |
-| 初始化成 None 的属性没写类型 | `Node.__init__`、`UnorderedList.__init__` | `self.next: Node[T] \| None = None`，不然 mypy 认为它只能是 None |
 
 ### 变形练习
 

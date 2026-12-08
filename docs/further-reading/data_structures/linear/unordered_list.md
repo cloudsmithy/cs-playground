@@ -7,7 +7,7 @@
 ### 1. 只在末尾抛一次就够了
 
 ```python
-def index(self, item: T) -> int:
+def index(self, item):
     current = self.head
     cnt = 0
     while current is not None:

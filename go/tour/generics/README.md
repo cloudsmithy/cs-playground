@@ -110,7 +110,7 @@ T 在一次调用里只能是**一个**类型。`Index([]int{1, 2}, "a")`，s �
 
 - 写法很像 Python 3.12 的 `def index[T](s: list[T], x: T) -> int:`。区别在于 Python 的类型参数只给 mypy 这类检查工具看，运行时不管；Go 的类型参数是编译器强制检查的。
 - Python 不需要 `comparable` 这种约束：Python 里任何对象都能 `==`（默认比的是是不是同一个对象）。Go 里能用 `==` 的类型是有限的：数字、字符串、布尔、指针、由它们组成的数组和结构体可以；**切片、映射、函数不行**。这个范围和「能不能当映射的键」差不多，有点像 Python 里「能不能当 dict 的键」（hashable）：list 不能当键，Go 的切片也不满足 comparable。
-- 本仓库 Python 部分的 `class OrderedList[T: Comparable]` 用的 `Comparable`（见 `src/data_structures/comparable.py`），作用就和 Go 的约束一样：规定 T 必须支持 `<`。Go 里对应的约束是标准库的 [`cmp.Ordered`](https://pkg.go.dev/cmp#Ordered)。
+- 要求 T 能比大小（`<`）的话，Python 可以用 `typing.Protocol` 定义一个带 `__lt__` 的协议当上界，比如 `class OrderedList[T: SupportsLessThan]`。Go 里对应的约束是标准库的 [`cmp.Ordered`](https://pkg.go.dev/cmp#Ordered)。
 
 ## 2. 泛型类型
 
@@ -164,7 +164,7 @@ type List[T any] struct {
 - 注意 `next` 的类型是 `*List[T]`，不是 `*List`：类型自己引用自己的时候，也要带上类型参数。
 - 这就是本仓库 Python 部分 `UnorderedList` 用的那种单链表，`Node` 的 `data` 对应这里的 `val`，`next` 还叫 `next`。
 
-**和 Python 比**：Python 部分的 `class Stack[T]:`、`class Node[T]:` 就是 Python 3.12 的泛型类写法，和 Go 的 `type List[T any] struct` 是同一个意思。区别还是那条：Python 运行时不检查 T，`Stack[int]` 里塞进一个字符串照样能跑，只有 mypy 会报；Go 编译就过不了。
+**和 Python 比**：Python 3.12 的泛型类写法 `class Stack[T]:`、`class Node[T]:`，和 Go 的 `type List[T any] struct` 是同一个意思（本仓库的 Python 部分为了简单，没有用类型注解和泛型）。区别还是那条：Python 运行时不检查 T，`Stack[int]` 里塞进一个字符串照样能跑，只有 mypy 会报；Go 编译就过不了。
 
 ### 练习：给链表加功能
 

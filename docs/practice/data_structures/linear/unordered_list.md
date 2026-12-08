@@ -16,7 +16,7 @@
 |---|---|---|
 | `current = self.head()` | `head` 是属性不是方法，加括号会报 `TypeError: 'Node' object is not callable` | `current = self.head` |
 | `current is Node`、`pre is Node` | 和 `Node` 这个类比较，实例永远不是类，条件永远不成立 | 「没有节点」用 `None` 表示：`current is None` |
-| `pre = Node(Node)` | 建了一个存着 `Node` 类的节点，不是「还没有前一个节点」 | `pre: Node[T] \| None = None` |
+| `pre = Node(Node)` | 建了一个存着 `Node` 类的节点，不是「还没有前一个节点」 | `pre = None` |
 | 只看 `current.next.data` | 头节点本身从来没被检查，删不掉第一个元素 | 看 `current.data`，用 `pre` 记住前一个 |
 | `current.next.data` 不判断 None | 走到尾节点时 `current.next` 是 None，报 `AttributeError` | 循环条件和取值要对得上 |
 | `current.next = current.next.next` | 删的是 current **后面**那个，不是 current 自己 | `pre.next = current.next` |
@@ -49,7 +49,7 @@
 先建一个假的头节点 `dummy`，让 `dummy.next = self.head`，这样删头节点就不用单独判断了。
 
 - 提示：从 `dummy` 开始走，看 `current.next.data`；最后别忘了 `self.head = dummy.next`。
-- 想一想：`dummy` 的值存什么？类型怎么标才能让 mypy 不报错？
+- 想一想：`dummy` 的值存什么？会不会和真的元素混在一起？
 - 验证：现有的 remove 测试应该全部照样通过。
 
 ### 2. 删除所有等于 item 的元素：`removeAll(item)`

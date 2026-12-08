@@ -354,7 +354,7 @@ func Example_implicitInterfaces() {
 **和 Python 比**：
 
 - 很像 Python 的**鸭子类型**：「走起来像鸭子、叫起来像鸭子，就是鸭子」。区别是 Python 运行时才发现方法不存在（`AttributeError`），Go 编译时就检查。
-- 最像的是 `typing.Protocol`：也是只看方法签名、不用继承。本仓库 Python 部分的 [comparable.py](../../../src/data_structures/comparable.py) 就是一个 Protocol，任何有 `__lt__` 的类型都满足它，由 mypy 在检查时确认。Go 的接口相当于 Protocol + 永远开着的 mypy。
+- 最像的是 `typing.Protocol`：也是只看方法签名、不用继承。比如定义一个只要求有 `__lt__` 方法的 Protocol，任何有 `__lt__` 的类型都满足它，由 mypy 这类检查工具确认。Go 的接口相当于 Protocol + 永远开着的 mypy。
 
 ## 11. 接口值
 
@@ -521,7 +521,7 @@ func Example_emptyInterface() {
 
 `fmt.Println` 能打印任何东西，就是因为它的参数是 `...any`。
 
-**和 Python 比**：相当于类型注解里的 `object`。本仓库 Python 部分的规矩是「什么都能放的地方用 `object`，不用 `Any`」，Go 里对应的就是 `any`。拿到 `any` 以后想用具体类型的功能，要先做类型断言（下一节），和 Python 里拿到 `object` 要先 `isinstance` 一样。
+**和 Python 比**：相当于类型注解里的 `object`。类型注解里「什么都能放」写 `object`，Go 里对应的就是 `any`。拿到 `any` 以后想用具体类型的功能，要先做类型断言（下一节），和 Python 里拿到 `object` 要先 `isinstance` 一样。
 
 ## 15. 类型断言
 

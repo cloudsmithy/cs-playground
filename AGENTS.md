@@ -18,7 +18,6 @@ Python 部分的目录：
   - `hashing/`：散列（第 5 章）：散列表
   - `tree/`：树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树；二叉树的数组表示（《Hello 算法》第 7 章）
   - `graph/`：图（第 7 章）：图和顶点
-  - `comparable.py`：需要比大小的结构共用的泛型上界
   - 新结构放进对应章节的子包，并在子包的 `__init__.py` 里登记；书上新章节就新建子包
 - `src/algorithms/`：书上的经典算法，按章节分子包，一个算法一个文件：`recursion/`（第 4 章）、`searching/`、`sorting/`（第 5 章）、`tree/`（第 6 章）、`graph/`（第 7 章）；只有《Hello 算法》有的：`divide_and_conquer/`（第 12 章）、`backtracking/`（第 13 章）、`dynamic_programming/`（第 14 章）、`greedy/`（第 15 章）。算法用到的结构从 `data_structures` 导入，不在这里重新实现
 - `src/problems/`：用户自己加的练习题，每题一个文件，题解函数和题目同名。书上讲的标准算法放 `algorithms/`，不放这里
@@ -39,7 +38,6 @@ uv sync                            # 装依赖
 uv run pytest -q                   # 跑测试
 uv run ruff check --fix .          # lint，flake8 的规则也在这里面
 uv run ruff format .               # 格式化
-uv run mypy                        # 类型检查
 uv run pre-commit run --all-files  # 提交前全量跑一遍
 
 # Go 部分，在 go/ 目录里跑
@@ -49,7 +47,7 @@ go vet ./...                       # 静态检查
 go test ./...                      # 跑测试和示例
 ```
 
-改完 Python 代码至少跑测试、`ruff check` 和 `mypy`；改完 Go 代码至少跑 `gofmt`、`go vet`、`go test`。都过了才算完。pre-commit 两边都会跑（Go 的钩子只在 `go/` 下有改动时跑）。
+改完 Python 代码至少跑测试和 `ruff check`；改完 Go 代码至少跑 `gofmt`、`go vet`、`go test`。都过了才算完。pre-commit 两边都会跑（Go 的钩子只在 `go/` 下有改动时跑）。
 
 ## 算法和接口：按公开的定义来
 
@@ -67,22 +65,22 @@ go test ./...                      # 跑测试和示例
 - 模块 docstring 介绍这个结构：是什么、打个比方、ADT 操作列表、常见用途。
 - 类的 docstring 写清实现方式和各操作的时间复杂度。骨架阶段还没有实现，只写这个 ADT 是什么，等实现写完再补实现方式和复杂度。
 
-各 ADT 的签名和返回值（`T` 是元素类型，`K`、`V` 是键和值的类型）。写新结构时照这个格式对齐，完整的操作表见 `docs/cheatsheet.md`：
+各 ADT 的签名和返回值。写新结构时照这个格式对齐，完整的操作表见 `docs/cheatsheet.md`：
 
 | 结构 | 签名 | 返回 |
 |---|---|---|
-| 栈 `Stack[T]` | `push(item: T) -> None` | 无 |
-| | `pop() -> T` | 被移除的栈顶元素 |
-| | `peek() -> T` | 栈顶元素，不移除 |
-| 队列 `Queue[T]` | `enqueue(item: T) -> None` | 无 |
-| | `dequeue() -> T` | 被移除的队头元素 |
-| 映射（`HashTable[K, V]`、`BinarySearchTree[K, V]`） | `put(key: K, val: V) -> None` | 无 |
-| | `get(key: K) -> V \| None` | 值；**键不存在返回 None**（书上的定义） |
-| 二叉树 `BinaryTree[T]` | `getLeftChild() -> BinaryTree[T] \| None` | 子树；**没有返回 None**（书上的定义） |
-| 图 `Graph[K]` | `addVertex(key: K) -> Vertex[K]` | **新建的顶点**（书上的定义） |
-| | `getVertex(vertKey: K) -> Vertex[K] \| None` | 顶点；**没有返回 None**（书上的定义） |
-| 通用 | `isEmpty() -> bool` | 是否为空 |
-| | `size() -> int` | 元素个数 |
+| 栈 `Stack` | `push(item)` | 无（None） |
+| | `pop()` | 被移除的栈顶元素 |
+| | `peek()` | 栈顶元素，不移除 |
+| 队列 `Queue` | `enqueue(item)` | 无（None） |
+| | `dequeue()` | 被移除的队头元素 |
+| 映射（`HashTable`、`BinarySearchTree`） | `put(key, val)` | 无（None） |
+| | `get(key)` | 值；**键不存在返回 None**（书上的定义） |
+| 二叉树 `BinaryTree` | `getLeftChild()` | 子树；**没有返回 None**（书上的定义） |
+| 图 `Graph` | `addVertex(key)` | **新建的顶点**（书上的定义） |
+| | `getVertex(vertKey)` | 顶点；**没有返回 None**（书上的定义） |
+| 通用 | `isEmpty()` | 是否为空，布尔值 |
+| | `size()` | 元素个数，整数 |
 
 返回值约定，按优先级从高到低：
 
@@ -105,16 +103,11 @@ None 只在第 1 条「书上定义的查不到」时出现。拿不准某个情
 - 命名：ADT 方法名跟书一致（`isEmpty`、`size`、`enqueue` 等），不要改成 `is_empty`；其他函数和变量用 snake_case，类用 CapWords。
 - 注释和 docstring 用中文。docstring 用 reST 字段：`:param x:`、`:return:`、`:raises X:`。
 
-## 类型注解
+## 不写类型注解
 
-- 函数和方法的参数、返回值都要写类型注解。没有返回值的写 `-> None`，`__init__` 和测试函数也一样。骨架也要先把签名的类型写好，类型是接口约定的一部分。
-- 变量能从赋值看出类型的不用写；看不出来的要写：空容器、先赋 None 以后再赋值的、`__init__` 里的实例属性，比如 `self.items: list[T] = []`、`popped: list[int] = []`。
-- 用 Python 3.13 的写法：`list[int]`、`dict[str, int]`、`X | None`，不用 `typing.List`、`Optional`。
-- 容器类用泛型，元素类型写成 `T`：`class Stack[T]:`、`def pop(self) -> T:`。什么都能放的地方用 `object`，不用 `Any`。
-- 唯一例外是 `comparable.py` 的 `__lt__(self, other: Any)`：int 的 `__lt__` 只接受 int，写成 `object` 的话 int 就不符合约束了。
-- 要比大小的结构（有序列表、二叉堆、二叉搜索树等）用 `Comparable` 当上界：`class OrderedList[T: Comparable]:`。
-- 类型检查用 mypy 的 strict 模式，配置在 `pyproject.toml`，pre-commit 里也会跑。方法体只有 docstring 的骨架不会报"缺少 return"，写了实现就照常检查。不要用 `# type: ignore` 糊过去，改代码。
-- 签名已经写了 `-> None`，就不用再写测试去测"返回 None"，mypy 会管。
+- Python 部分**不写类型注解，不用泛型**：不写 `item: T`、`-> None`、`self.items: list[T] = []`、`class Stack[T]` 这类东西，也不跑 mypy。
+- 参数是什么、返回什么，写在 docstring 的 `:param x:`、`:return:` 里，接口约定以 docstring 和上面的 ADT 表为准。
+- 用户自己写的代码里如果加了注解，不要删，也不要去补。
 
 ## 测试
 
@@ -184,7 +177,7 @@ Go Tour（[go.dev/tour](https://go.dev/tour)，中文版《Go 语言之旅》[to
 
 - 一个数据结构（或算法）一篇，路径和 `src/` 对应。
 - 先讲标准库或真实世界里的实际实现，再用表格对比本仓库手写版本差在哪，最后给官方文档、源码等公开参考链接。
-- 涉及的 Python 知识点（比如泛型）可以单独成一节。
+- 涉及的 Python 知识点（比如 f-string 的 `!r`）可以单独成一节。
 - 文中的运行结果、报错信息要实际跑出来，不要凭印象写。
 - Markdown 里的 Python 代码块也会被 `ruff format` 格式化：注释写在代码上一行，不要写在行尾对齐。
 

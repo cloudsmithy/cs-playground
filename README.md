@@ -23,7 +23,6 @@ src/
     hashing/         散列（第 5 章）：散列表
     tree/            树（第 6 章）：二叉树、二叉堆、二叉搜索树、AVL 树、二叉树的数组表示
     graph/           图（第 7 章）：图、顶点
-    comparable.py    需要比大小的结构共用的类型约束
   algorithms/        经典算法，一个算法一个文件
     recursion/       递归（第 4 章）
     searching/       查找（第 5 章）
@@ -86,7 +85,7 @@ go/                  Go 部分：Go Tour 中文教程
 
 - [常用操作速查](docs/cheatsheet.md)：本仓库各 ADT 的操作和返回值，以及 list、dict、set、deque、heapq 的常用方法、复杂度和出错行为。
 - 拓展阅读：讲标准库或真实世界里的实现，并对比手写版本差在哪。一个数据结构一篇，路径和 `src/` 对应。
-  - [栈 Stack](docs/further-reading/data_structures/linear/stack.md)：list 的动态数组实现；泛型 `class Stack[T]`
+  - [栈 Stack](docs/further-reading/data_structures/linear/stack.md)：list 的动态数组实现
   - [队列 Queue](docs/further-reading/data_structures/linear/queue.md)：collections.deque 的分块链表实现
   - [无序列表 UnorderedList](docs/further-reading/data_structures/linear/unordered_list.md)：找不到元素时怎么抛异常；`raise ValueError` 带不带信息；f-string 的 `!r`
 
@@ -115,11 +114,10 @@ go/                  Go 部分：Go Tour 中文教程
 
 ```bash
 uv sync                            # 装依赖
-uv run pre-commit install          # 装 git hook，提交时自动跑 ruff、mypy、pytest
+uv run pre-commit install          # 装 git hook，提交时自动跑 ruff、pytest（改了 go/ 还会跑 gofmt、go vet、go test）
 uv run pytest -q                   # 跑测试
 uv run ruff check --fix .          # lint
 uv run ruff format .               # 格式化
-uv run mypy                        # 类型检查（strict 模式）
 ```
 
 Go 部分需要 Go 1.25，在 `go/` 目录里跑：
@@ -142,7 +140,7 @@ Python 部分的约定（Go 部分见 [go/README.md](go/README.md#约定)）：
   - 空结构上取元素抛 `IndexError`。
   - 删除不存在的键抛 `KeyError`。
   - `remove` / `index` 找不到元素抛 `ValueError`。
-- **类型**：全部写类型注解，容器用泛型（`Stack[int]`），mypy strict 检查。
+- **类型**：不写类型注解、不用泛型，参数和返回值写在 docstring 里。
 - **注释**：注释和 docstring 用中文。
 - **测试**：实现写完的结构都要有 pytest 测试。
 
