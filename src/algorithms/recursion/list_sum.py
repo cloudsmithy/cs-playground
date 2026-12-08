@@ -7,6 +7,10 @@
 书上先给了循环版（代码清单 4-1），再改写成递归版（代码清单 4-2），
 这里写的是递归版。
 
+- 基本情况：书上是只剩一个元素时，和就是它自己。本仓库还约定空列表返回 0
+  （和内置 ``sum`` 一样），所以空列表也要当基本情况处理
+- 递归：第一个数 + ``listsum(其余的数)``，列表每次短一个，一定会走到基本情况
+
 - ``listsum(numList)``：返回列表所有元素之和
 
 参考（在线版，节号和纸质书不一样）：
@@ -26,3 +30,9 @@ def listsum(numList):
     :param numList: 要求和的整数列表
     :return: 整数，所有元素之和；空列表返回 0，和内置 ``sum`` 一样
     """
+    if len(numList) == 0:
+        return 0
+    if len(numList) == 1:
+        return numList[0]
+    else:
+        return numList[0] + listsum(numList[1:])

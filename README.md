@@ -48,6 +48,7 @@ src/
   problems/          自己加的练习题，一题一个文件
 tests/               测试
 docs/
+  notes.md           学习记录：哪天写了哪些数据结构和算法
   cheatsheet.md      常用操作速查
   tricks.md          项目里用到的不常见技巧
   review.md          复习：第一次写得不好的操作、反复犯的错、变形练习进度
@@ -84,18 +85,31 @@ go/                  Go 部分：Go Tour 中文教程
 | 分类 | 算法 | 文件 | 状态 |
 |---|---|---|---|
 | 递归（第 4 章） | 列表求和 listsum | `recursion/list_sum.py` | 接口已定，待实现 |
-| | 整数转任意进制字符串 toStr、toStrStack | `recursion/to_str.py` | 接口已定，待实现 |
+| | 整数转任意进制字符串 toStr、toStrStack | `recursion/to_str.py` | 已实现，待写测试 |
 | | 螺旋线 drawSpiral（turtle） | `recursion/spiral.py` | 接口已定，待实现 |
 | | 分形树 tree（turtle） | `recursion/fractal_tree.py` | 接口已定，待实现 |
 | | 谢尔平斯基三角形 sierpinski（turtle） | `recursion/sierpinski.py` | 接口已定，待实现 |
 | | 汉诺塔 moveTower | `recursion/hanoi.py` | 接口已定，待实现 |
 | | 探索迷宫 searchFrom、Maze（turtle） | `recursion/maze.py` | 接口已定，待实现 |
 | | 找零问题 recMC、recDC、dpMakeChange | `recursion/make_change.py` | 接口已定，待实现 |
+| 查找（第 5 章） | 顺序查找 sequentialSearch、orderedSequentialSearch | `searching/sequential_search.py` | 接口已定，待实现 |
+|  | 二分查找 binarySearch、binarySearchRecursive | `searching/binary_search.py` | 接口已定，待实现 |
+| 排序（第 5 章） | 冒泡排序 bubbleSort、shortBubbleSort | `sorting/bubble_sort.py` | 接口已定，待实现 |
+|  | 选择排序 selectionSort | `sorting/selection_sort.py` | 接口已定，待实现 |
+|  | 插入排序 insertionSort | `sorting/insertion_sort.py` | 接口已定，待实现 |
+|  | 希尔排序 shellSort | `sorting/shell_sort.py` | 接口已定，待实现 |
+|  | 归并排序 mergeSort | `sorting/merge_sort.py` | 接口已定，待实现 |
+|  | 快速排序 quickSort | `sorting/quick_sort.py` | 接口已定，待实现 |
+|  | 堆排序 heapSort（《Hello 算法》） | `sorting/heap_sort.py` | 接口已定，待实现 |
+|  | 桶排序 bucketSort（《Hello 算法》） | `sorting/bucket_sort.py` | 接口已定，待实现 |
+|  | 计数排序 countingSort（《Hello 算法》） | `sorting/counting_sort.py` | 接口已定，待实现 |
+|  | 基数排序 radixSort（《Hello 算法》） | `sorting/radix_sort.py` | 接口已定，待实现 |
 
-文件路径都在 `src/algorithms/` 下。其他章节的目录已建好，还没开始写，每个子包的 `__init__.py` 里列了书上这一章的算法，可以当待办清单。
+文件路径都在 `src/algorithms/` 下。树、图、分治、回溯、动态规划、贪心的目录已建好，还没开始写，每个子包的 `__init__.py` 里列了书上这一章的算法，可以当待办清单。
 
 ## 文档
 
+- [学习记录](docs/notes.md)：哪天写了哪些数据结构和算法。
 - [不常见的技巧](docs/tricks.md)：项目里用到的 pre-commit 钩子、pytest 配置、Go 示例函数、无头 Chrome 截图等，以及踩过的坑。
 - [常用操作速查](docs/cheatsheet.md)：本仓库各 ADT 的操作和返回值，以及 list、dict、set、deque、heapq 的常用方法、复杂度和出错行为。
 - 拓展阅读：讲标准库或真实世界里的实现，并对比手写版本差在哪。一个数据结构一篇，路径和 `src/` 对应。

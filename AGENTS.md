@@ -23,6 +23,7 @@ Python 部分的目录：
 - `src/problems/`：用户自己加的练习题，每题一个文件，题解函数和题目同名。书上讲的标准算法放 `algorithms/`，不放这里
 - `tests/`：和 `src/` 一一对应，`tests/data_structures/linear/test_stack.py` 测 `src/data_structures/linear/stack.py`
 - `docs/`：
+  - `notes.md`：学习记录，按天记写了哪些结构和算法，新的一天写在最上面。用户实现了新的方法或算法，就在当天下面加一条；agent 写的或改的单独列出来
   - `cheatsheet.md`：常用操作速查，新结构的操作表也加到这里
   - `tricks.md`：项目里用到的不常见技巧（工具配置、Git 钩子、踩过的坑），新用到的技巧也记到这里，输出要实际跑出来
   - `review.md`：复习总表。用户第一次没写好的操作登记到这里：错在哪、要记住什么、状态勾选框；几个操作里重复犯的错单独列一张表；变形练习只列标题和勾选框，题目和提示在 `practice/` 里。用户说复习完了才打勾

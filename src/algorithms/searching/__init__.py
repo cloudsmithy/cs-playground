@@ -2,7 +2,8 @@
 
 在一组数据里找某个元素在不在、在哪里。
 
-书上的算法：顺序查找（无序、有序两种）O(n)，二分查找（要求有序）O(log n)。
+- ``sequential_search``：顺序查找 sequentialSearch、orderedSequentialSearch，O(n)
+- ``binary_search``：二分查找 binarySearch、binarySearchRecursive，要求有序，O(log n)
 
 《Hello 算法》第 10 章补充：二分查找插入点、二分查找左右边界、
 用哈希表把线性查找优化成 O(1)（两数之和）。

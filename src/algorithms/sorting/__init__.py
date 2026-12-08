@@ -2,12 +2,29 @@
 
 把一组数据按从小到大排好。
 
-书上的算法：
+都是原地排序，把列表排成升序，不返回值，跟 ``list.sort`` 一样。
 
-- O(n²)：冒泡排序（含短冒泡）、选择排序、插入排序
-- 介于两者之间：希尔排序
-- O(n log n)：归并排序、快速排序、堆排序（《Hello 算法》）
-- 不靠比较、接近 O(n)：桶排序、计数排序、基数排序（《Hello 算法》）
+O(n²)：
+
+- ``bubble_sort``：冒泡排序 bubbleSort、短冒泡 shortBubbleSort
+- ``selection_sort``：选择排序 selectionSort
+- ``insertion_sort``：插入排序 insertionSort
+
+介于两者之间：
+
+- ``shell_sort``：希尔排序 shellSort
+
+O(n log n)：
+
+- ``merge_sort``：归并排序 mergeSort
+- ``quick_sort``：快速排序 quickSort（平均）
+- ``heap_sort``：堆排序 heapSort（《Hello 算法》）
+
+不靠比较、接近 O(n)（《Hello 算法》）：
+
+- ``bucket_sort``：桶排序 bucketSort
+- ``counting_sort``：计数排序 countingSort
+- ``radix_sort``：基数排序 radixSort
 
 参考（在线版，节号和纸质书不一样）：
 

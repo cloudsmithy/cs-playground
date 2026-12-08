@@ -42,3 +42,16 @@ def toStrStack(n, base):
     :return: 字符串，大于 9 的数位用大写字母 A~F
     :raises ValueError: n 是负数，或者 base 不在 2~16 之间时
     """
+
+
+def _check(n, base):
+    """检查参数，不合法就抛 ValueError。
+
+    :param n: 要转换的整数
+    :param base: 进制
+    :raises ValueError: n 是负数，或者 base 不在 2~16 之间时
+    """
+    if n < 0:
+        raise ValueError(f"n 不能是负数：{n!r}")
+    if not 2 <= base <= 16:
+        raise ValueError(f"base 要在 2~16 之间：{base!r}")

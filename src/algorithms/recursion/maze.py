@@ -34,6 +34,8 @@
   https://www.hello-algo.com/chapter_backtracking/backtracking_algorithm/
 """
 
+import turtle
+
 START = "S"
 """起点。"""
 OBSTACLE = "+"
@@ -54,7 +56,10 @@ class Maze:
     - ``mazelist``：迷宫的内部表示，``list[list[str]]``，每行一个列表，每格一个字符
     - ``startRow``、``startCol``：起点的行号和列号
     - ``rowsInMaze``、``columnsInMaze``：行数和列数
+    - ``xTranslate``、``yTranslate``：把第几行第几列换成画布坐标时要加的偏移，
+      让迷宫的中心落在画布原点
     - ``t``：画图用的小乌龟
+    - ``wn``：turtle 的画布窗口
     """
 
     def __init__(self, mazeFileName):
@@ -62,6 +67,39 @@ class Maze:
 
         :param mazeFileName: 迷宫数据文件的路径
         """
+        rowsInMaze = 0
+        columnsInMaze = 0
+        self.mazelist = []
+        with open(mazeFileName) as mazeFile:
+            for line in mazeFile:
+                rowList = []
+                col = 0
+                # 书上写的是 line[:-1]，去掉行尾换行；所以文件每一行都要以换行结尾
+                for ch in line[:-1]:
+                    rowList.append(ch)
+                    if ch == START:
+                        self.startRow = rowsInMaze
+                        self.startCol = col
+                    col = col + 1
+                rowsInMaze = rowsInMaze + 1
+                self.mazelist.append(rowList)
+                columnsInMaze = len(rowList)
+
+        self.rowsInMaze = rowsInMaze
+        self.columnsInMaze = columnsInMaze
+        # 第 0 行在最上面、第 0 列在最左边；减去一半，迷宫的中心就在画布原点
+        self.xTranslate = -columnsInMaze / 2
+        self.yTranslate = rowsInMaze / 2
+        self.t = turtle.Turtle()
+        self.t.shape("turtle")
+        self.wn = turtle.Screen()
+        # 让画布的一个单位正好是一格，左下角和右上角各留半格
+        self.wn.setworldcoordinates(
+            -(columnsInMaze - 1) / 2 - 0.5,
+            -(rowsInMaze - 1) / 2 - 0.5,
+            (columnsInMaze - 1) / 2 + 0.5,
+            (rowsInMaze - 1) / 2 + 0.5,
+        )
 
     def drawMaze(self):
         """把迷宫里的墙画到屏幕上，不返回任何值。"""
