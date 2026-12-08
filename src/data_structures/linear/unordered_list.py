@@ -26,6 +26,15 @@
 
 常见用途：实现栈和队列、LRU 缓存（配合哈希表）、多项式表示、
 需要频繁在头部插入删除的场景。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》3.20 The Unordered List Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/TheUnorderedListAbstractDataType.html
+- 《Python数据结构与算法分析》3.21 Implementing an Unordered List: Linked Lists
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementinganUnorderedListLinkedLists.html
+- 《Hello 算法》4.2 链表
+  https://www.hello-algo.com/chapter_array_and_linkedlist/linked_list/
 """
 
 

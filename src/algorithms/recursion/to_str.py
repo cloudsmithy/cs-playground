@@ -12,6 +12,15 @@
 
 书上的栈版用了一个全局的栈，调用完要自己出栈拼接；这里改成在函数里建栈、
 直接返回字符串，接口和递归版一样，方便对照测试。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.5 Converting an Integer to a String in Any Base
+  https://runestone.academy/ns/books/published/pythonds/Recursion/ConvertinganIntegertoaStringinAnyBase.html
+- 《Python数据结构与算法分析》4.6 Stack Frames: Implementing Recursion
+  https://runestone.academy/ns/books/published/pythonds/Recursion/StackFramesImplementingRecursion.html
+- 《Hello 算法》没有单独讲；递归和调用栈看 2.2 迭代与递归
+  https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/
 """
 
 

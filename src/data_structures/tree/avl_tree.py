@@ -17,6 +17,15 @@ AVL 树给每个节点记一个平衡因子（左子树高度减右子树高度�
 
 常见用途：需要稳定 O(log n) 的有序映射，比如内存数据库的索引。
 标准库没有平衡树，实际项目里常用红黑树（插入删除时旋转更少）。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》6.16 Balanced Binary Search Trees
+  https://runestone.academy/ns/books/published/pythonds/Trees/BalancedBinarySearchTrees.html
+- 《Python数据结构与算法分析》6.18 AVL Tree Implementation
+  https://runestone.academy/ns/books/published/pythonds/Trees/AVLTreeImplementation.html
+- 《Hello 算法》7.5 AVL 树
+  https://www.hello-algo.com/chapter_tree/avl_tree/
 """
 
 from data_structures.tree.binary_search_tree import BinarySearchTree

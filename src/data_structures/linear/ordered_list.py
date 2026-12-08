@@ -20,6 +20,15 @@
 因为有序，``search`` 遇到比目标大的元素就可以提前停止。
 
 常见用途：维护排行榜、按优先级排列的任务、合并有序数据。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》3.22 The Ordered List Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/TheOrderedListAbstractDataType.html
+- 《Python数据结构与算法分析》3.23 Implementing an Ordered List
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementinganOrderedList.html
+- 《Hello 算法》没有单独讲；链表本身看 4.2 链表
+  https://www.hello-algo.com/chapter_array_and_linkedlist/linked_list/
 """
 
 

@@ -10,4 +10,13 @@
 - 全排列（有重复元素、无重复元素两种）
 - 子集和
 - N 皇后
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Hello 算法》第 13 章 回溯
+  https://www.hello-algo.com/chapter_backtracking/
+- 《Python数据结构与算法分析》没有单独讲；相关的看 4.11 Exploring a Maze
+  https://runestone.academy/ns/books/published/pythonds/Recursion/ExploringaMaze.html
+- 《Python数据结构与算法分析》没有单独讲；相关的看 7.13 Implementing Knight’s Tour
+  https://runestone.academy/ns/books/published/pythonds/Graphs/ImplementingKnightsTour.html
 """

@@ -12,4 +12,11 @@
 - 完全背包、零钱兑换
 - 编辑距离
 - 找零问题（《Python数据结构与算法分析》第 4 章）
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Hello 算法》第 14 章 动态规划
+  https://www.hello-algo.com/chapter_dynamic_programming/
+- 《Python数据结构与算法分析》4.12 Dynamic Programming
+  https://runestone.academy/ns/books/published/pythonds/Recursion/DynamicProgramming.html
 """

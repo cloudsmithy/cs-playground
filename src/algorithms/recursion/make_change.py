@@ -19,6 +19,15 @@
 
 注意：书上调用 ``recDC([1, 5, 10, 25], 63, [0]*63)`` 的表少了一格，下标 63 会越界，
 表的长度要是 ``change + 1``。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.12 Dynamic Programming
+  https://runestone.academy/ns/books/published/pythonds/Recursion/DynamicProgramming.html
+- 《Hello 算法》14.1 初探动态规划
+  https://www.hello-algo.com/chapter_dynamic_programming/intro_to_dynamic_programming/
+- 《Hello 算法》14.5 完全背包问题（含零钱兑换）
+  https://www.hello-algo.com/chapter_dynamic_programming/unbounded_knapsack_problem/
 """
 
 

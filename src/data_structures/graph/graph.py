@@ -18,6 +18,19 @@
 Dijkstra 最短路径、Prim 最小生成树。
 
 常见用途：地图导航、社交关系、网页链接、任务依赖、网络路由。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》7.3 The Graph Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/Graphs/TheGraphAbstractDataType.html
+- 《Python数据结构与算法分析》7.5 An Adjacency List
+  https://runestone.academy/ns/books/published/pythonds/Graphs/AnAdjacencyList.html
+- 《Python数据结构与算法分析》7.6 Implementation
+  https://runestone.academy/ns/books/published/pythonds/Graphs/Implementation.html
+- 《Hello 算法》9.1 图
+  https://www.hello-algo.com/chapter_graph/graph/
+- 《Hello 算法》9.2 图基础操作
+  https://www.hello-algo.com/chapter_graph/graph_operations/
 """
 
 

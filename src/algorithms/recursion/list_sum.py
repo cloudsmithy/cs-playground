@@ -8,6 +8,15 @@
 这里写的是递归版。
 
 - ``listsum(numList)``：返回列表所有元素之和
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.3 Calculating the Sum of a List of Numbers
+  https://runestone.academy/ns/books/published/pythonds/Recursion/CalculatingtheSumofaListofNumbers.html
+- 《Python数据结构与算法分析》4.4 The Three Laws of Recursion
+  https://runestone.academy/ns/books/published/pythonds/Recursion/TheThreeLawsofRecursion.html
+- 《Hello 算法》2.2 迭代与递归
+  https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/
 """
 
 

@@ -27,6 +27,15 @@
 
 常见用途：几乎所有需要「按下标快速访问、长度又会变」的场景，Python 的 list、
 Java 的 ArrayList、C++ 的 vector 都是它。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》没有单独讲；list 的性能分析看 2.6 Lists
+  https://runestone.academy/ns/books/published/pythonds/AlgorithmAnalysis/Lists.html
+- 《Hello 算法》4.1 数组
+  https://www.hello-algo.com/chapter_array_and_linkedlist/array/
+- 《Hello 算法》4.3 列表
+  https://www.hello-algo.com/chapter_array_and_linkedlist/list/
 """
 
 

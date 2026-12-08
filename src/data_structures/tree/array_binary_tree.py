@@ -22,6 +22,14 @@
 和《Hello 算法》的对应：``level_order`` 等改成 ``levelOrder`` 这样的写法。
 
 常见用途：二叉堆、线段树、完全二叉树的紧凑存储。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》没有单独讲；用列表存完全二叉树的例子
+  看 6.11 Binary Heap Implementation
+  https://runestone.academy/ns/books/published/pythonds/Trees/BinaryHeapImplementation.html
+- 《Hello 算法》7.3 二叉树数组表示
+  https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
 """
 
 

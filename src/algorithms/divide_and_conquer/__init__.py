@@ -10,4 +10,13 @@
 - 二分查找的递归写法
 - 用前序遍历和中序遍历构建二叉树
 - 汉诺塔
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Hello 算法》第 12 章 分治
+  https://www.hello-algo.com/chapter_divide_and_conquer/
+- 《Python数据结构与算法分析》没有单独讲；相关的看 5.11 The Merge Sort
+  https://runestone.academy/ns/books/published/pythonds/SortSearch/TheMergeSort.html
+- 《Python数据结构与算法分析》没有单独讲；相关的看 5.12 The Quicksort
+  https://runestone.academy/ns/books/published/pythonds/SortSearch/TheQuickSort.html
 """

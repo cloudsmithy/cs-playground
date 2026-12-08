@@ -18,6 +18,17 @@
 insert / delMin 是 O(log n)，findMin 是 O(1)，buildHeap 是 O(n)。
 
 常见用途：优先队列、堆排序、Top K、Dijkstra 最短路径、合并 K 个有序列表。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》6.10 Binary Heap Operations
+  https://runestone.academy/ns/books/published/pythonds/Trees/BinaryHeapOperations.html
+- 《Python数据结构与算法分析》6.11 Binary Heap Implementation
+  https://runestone.academy/ns/books/published/pythonds/Trees/BinaryHeapImplementation.html
+- 《Hello 算法》8.1 堆
+  https://www.hello-algo.com/chapter_heap/heap/
+- 《Hello 算法》8.2 建堆操作
+  https://www.hello-algo.com/chapter_heap/build_heap/
 """
 
 

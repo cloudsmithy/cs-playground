@@ -15,6 +15,15 @@
 - ``key in amap``：是否有这个键，返回布尔值
 
 常见用途：Python 的 dict 和 set、缓存、计数、去重、数据库索引。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》5.5 Hashing
+  https://runestone.academy/ns/books/published/pythonds/SortSearch/Hashing.html
+- 《Hello 算法》6.1 哈希表
+  https://www.hello-algo.com/chapter_hashing/hash_map/
+- 《Hello 算法》6.2 哈希冲突
+  https://www.hello-algo.com/chapter_hashing/hash_collision/
 """
 
 

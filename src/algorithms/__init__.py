@@ -17,4 +17,12 @@
 - ``greedy``：贪心（《Hello 算法》第 15 章）
 
 每个算法的拓展阅读见 ``docs/further-reading/algorithms/``，目录结构和这里一一对应。
+
+参考（下面各模块「参考」里的节号按在线版，和纸质书不一样；
+纸质书的节号、页码因版本而异，按节标题找）：
+
+- 《Python数据结构与算法分析》在线版
+  https://runestone.academy/ns/books/published/pythonds/index.html
+- 《Hello 算法》在线版
+  https://www.hello-algo.com/
 """

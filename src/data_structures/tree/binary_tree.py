@@ -16,6 +16,13 @@
 常见遍历：前序（根左右）、中序（左根右）、后序（左右根）。
 
 常见用途：解析树（表达式求值）、文件目录、决策树、二叉堆和二叉搜索树的基础。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》6.6 Nodes and References
+  https://runestone.academy/ns/books/published/pythonds/Trees/NodesandReferences.html
+- 《Hello 算法》7.1 二叉树
+  https://www.hello-algo.com/chapter_tree/binary_tree/
 """
 
 

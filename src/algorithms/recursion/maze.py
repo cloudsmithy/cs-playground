@@ -25,6 +25,13 @@
 - ``isExit(row, col)``：是否是出口（在第 0 行、第 0 列、最后一行或最后一列）
 - ``maze[row][col]``：读某一格的状态
 - ``searchFrom(maze, startRow, startColumn)``：从某一格开始找出口，返回是否找到
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.11 Exploring a Maze
+  https://runestone.academy/ns/books/published/pythonds/Recursion/ExploringaMaze.html
+- 《Hello 算法》没有单独讲；走不通就退回的思路看 13.1 回溯算法
+  https://www.hello-algo.com/chapter_backtracking/backtracking_algorithm/
 """
 
 START = "S"

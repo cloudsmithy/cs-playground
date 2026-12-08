@@ -15,6 +15,15 @@
 - ``size()``：元素个数，返回整数
 
 常见用途：回文检查、滑动窗口最大值、撤销与重做、任务窃取调度。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》3.16 The Deque Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/TheDequeAbstractDataType.html
+- 《Python数据结构与算法分析》3.17 Implementing a Deque in Python
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementingaDequeinPython.html
+- 《Hello 算法》5.3 双向队列
+  https://www.hello-algo.com/chapter_stack_and_queue/deque/
 """
 
 

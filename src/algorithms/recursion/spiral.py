@@ -15,6 +15,13 @@ turtle 是 Python 自带的绘图模块：小乌龟向前走、左转右转，�
 应该是参数 ``lineLen``。
 
 - ``drawSpiral(myTurtle, lineLen)``：画螺旋线
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.7 Visualizing Recursion
+  https://runestone.academy/ns/books/published/pythonds/Recursion/VisualizingRecursion.html
+- 《Hello 算法》没有单独讲；递归本身看 2.2 迭代与递归
+  https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/
 """
 
 

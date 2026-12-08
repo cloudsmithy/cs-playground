@@ -11,4 +11,13 @@
 - 分数背包
 - 最大容量问题
 - 最大切分乘积
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Hello 算法》第 15 章 贪心
+  https://www.hello-algo.com/chapter_greedy/
+- 《Python数据结构与算法分析》没有单独讲；相关的看 7.20 Dijkstra’s Algorithm
+  https://runestone.academy/ns/books/published/pythonds/Graphs/DijkstrasAlgorithm.html
+- 《Python数据结构与算法分析》没有单独讲；相关的看 7.22 Prim’s Spanning Tree Algorithm
+  https://runestone.academy/ns/books/published/pythonds/Graphs/PrimsSpanningTreeAlgorithm.html
 """

@@ -14,6 +14,15 @@
 常见用途：任务调度、打印队列、广度优先搜索、消息队列、模拟排队。
 
 拓展阅读：``docs/further-reading/data_structures/linear/queue.md``
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》3.11 The Queue Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/TheQueueAbstractDataType.html
+- 《Python数据结构与算法分析》3.12 Implementing a Queue in Python
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementingaQueueinPython.html
+- 《Hello 算法》5.2 队列
+  https://www.hello-algo.com/chapter_stack_and_queue/queue/
 """
 
 

@@ -20,6 +20,13 @@
     t.getscreen().exitonclick()
 
 - ``tree(branchLen, t)``：画分形树
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.7 Visualizing Recursion
+  https://runestone.academy/ns/books/published/pythonds/Recursion/VisualizingRecursion.html
+- 《Hello 算法》没有单独讲；递归本身看 2.2 迭代与递归
+  https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/
 """
 
 

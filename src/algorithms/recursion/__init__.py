@@ -1,7 +1,13 @@
 """递归（对应书上第 4 章「递归」）。
 
+下面列表里的节号、代码清单号按纸质书。
+
 函数调用自己，把大问题拆成同样形式的小问题，直到小到可以直接回答（基本情况）。
-递归三原则：要有基本情况；要不断向基本情况靠近；要调用自己。
+递归三原则（纸质书 4.2.2 节，在线版 4.4 节）：
+
+1. 递归算法必须有基本情况；
+2. 递归算法必须改变其状态并向基本情况靠近；
+3. 递归算法必须递归地调用自己。
 
 - ``list_sum``：列表求和 listsum（4.2.1 节）
 - ``to_str``：整数转任意进制字符串 toStr，以及用栈实现的 toStrStack（4.2.3、4.3 节）
@@ -16,4 +22,11 @@
 
 turtle 绘图的几个要有图形界面才能运行。章末的编程练习（阶乘、反转列表、斐波那契等）
 是练习题，放 ``problems``，不放这里。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》第 4 章 Recursion
+  https://runestone.academy/ns/books/published/pythonds/Recursion/toctree.html
+- 《Hello 算法》2.2 迭代与递归
+  https://www.hello-algo.com/chapter_computational_complexity/iteration_and_recursion/
 """

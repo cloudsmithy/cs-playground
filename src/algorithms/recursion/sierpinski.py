@@ -17,6 +17,13 @@
 - ``drawTriangle(points, color, myTurtle)``：画一个填充颜色的三角形
 - ``getMid(p1, p2)``：两点的中点
 - ``sierpinski(points, degree, myTurtle)``：画谢尔平斯基三角形
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.8 Sierpinski Triangle
+  https://runestone.academy/ns/books/published/pythonds/Recursion/SierpinskiTriangle.html
+- 《Hello 算法》没有单独讲；拆成三个小三角形的思路看 12.1 分治算法
+  https://www.hello-algo.com/chapter_divide_and_conquer/divide_and_conquer/
 """
 
 

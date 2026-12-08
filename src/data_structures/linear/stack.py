@@ -16,6 +16,15 @@
 函数调用栈。
 
 拓展阅读：``docs/further-reading/data_structures/linear/stack.md``
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》3.4 The Stack Abstract Data Type
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/TheStackAbstractDataType.html
+- 《Python数据结构与算法分析》3.5 Implementing a Stack in Python
+  https://runestone.academy/ns/books/published/pythonds/BasicDS/ImplementingaStackinPython.html
+- 《Hello 算法》5.1 栈
+  https://www.hello-algo.com/chapter_stack_and_queue/stack/
 """
 
 

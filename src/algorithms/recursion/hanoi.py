@@ -17,6 +17,13 @@
 
 - ``moveTower(height, fromPole, toPole, withPole)``：搬一叠盘子
 - ``moveDisk(fp, tp)``：搬一个盘子，打印一行
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》4.10 Tower of Hanoi
+  https://runestone.academy/ns/books/published/pythonds/Recursion/TowerofHanoi.html
+- 《Hello 算法》12.4 汉诺塔问题
+  https://www.hello-algo.com/chapter_divide_and_conquer/hanota_problem/
 """
 
 

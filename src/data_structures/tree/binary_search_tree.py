@@ -18,6 +18,15 @@
 
 常见用途：有序映射、范围查询、数据库索引（B 树是它的推广）、
 AVL 树和红黑树等平衡树的基础。
+
+参考（在线版，节号和纸质书不一样）：
+
+- 《Python数据结构与算法分析》6.13 Search Tree Operations
+  https://runestone.academy/ns/books/published/pythonds/Trees/SearchTreeOperations.html
+- 《Python数据结构与算法分析》6.14 Search Tree Implementation
+  https://runestone.academy/ns/books/published/pythonds/Trees/SearchTreeImplementation.html
+- 《Hello 算法》7.4 二叉搜索树
+  https://www.hello-algo.com/chapter_tree/binary_search_tree/
 """
 
 
