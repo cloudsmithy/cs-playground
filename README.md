@@ -1,9 +1,21 @@
 # cs-playground
 
+[![CI](https://github.com/cloudsmithy/cs-playground/actions/workflows/ci.yml/badge.svg)](https://github.com/cloudsmithy/cs-playground/actions/workflows/ci.yml)
+![Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
+![Go 1.25](https://img.shields.io/badge/Go-1.25-00ADD8?logo=go&logoColor=white)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+
+**[进度](#进度) · [Go Tour 教程](#go-tour-中文教程) · [文档](#文档) · [上手](#上手) · [约定](#约定)**
+
 学习笔记，分两部分：
 
 1. **Python：数据结构与算法**。用 Python 手写数据结构和经典算法，再加上自己的练习题，按《Python数据结构与算法分析》和《Hello 算法》的章节组织。下面「目录」到「约定」都是这一部分。
 2. **Go：Go Tour 中文手把手教程**。在 [go/](go/README.md) 目录，跟着官方 [A Tour of Go](https://go.dev/tour) 一页一页学，带示例和练习骨架，见[下面](#go-tour-中文教程)。
+
+[![链表 remove 动画：pre / current 和 current / current.next 两种写法对照](docs/images/unordered_list_remove.gif)](docs/visualizations/data_structures/linear/unordered_list_remove.html)
+
+上图是链表 `remove` 的动画演示（three.js）：上下两行同步播放两种写法，橙色是「前一个节点」，蓝色是「正在检查的节点」，红线是要改的那根 `next`。点图片打开源文件，下载后用浏览器打开就能自己操作。
 
 Python 部分：
 

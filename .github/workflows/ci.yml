@@ -1,0 +1,45 @@
+# 和本地 pre-commit 一样的检查，push 和 PR 时在 GitHub 上跑
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# 只需要读代码
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python（ruff、pytest）
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        # Python 版本不用写，uv 会读仓库里的 .python-version
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run pytest -q
+
+  go:
+    name: Go（gofmt、go vet、go test）
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go/go.mod
+          # 没有外部依赖，也就没有 go.sum，不用缓存
+          cache: false
+      - name: gofmt
+        # gofmt -l 只列出没格式化的文件、不报错，有输出就让它失败
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - run: go vet ./...
+      - run: go test ./...
