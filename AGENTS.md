@@ -24,6 +24,7 @@ Python 部分的目录：
 - `tests/`：和 `src/` 一一对应，`tests/data_structures/linear/test_stack.py` 测 `src/data_structures/linear/stack.py`
 - `docs/`：
   - `cheatsheet.md`：常用操作速查，新结构的操作表也加到这里
+  - `tricks.md`：项目里用到的不常见技巧（工具配置、Git 钩子、踩过的坑），新用到的技巧也记到这里，输出要实际跑出来
   - `review.md`：复习总表。用户第一次没写好的操作登记到这里：错在哪、要记住什么、状态勾选框；几个操作里重复犯的错单独列一张表；变形练习只列标题和勾选框，题目和提示在 `practice/` 里。用户说复习完了才打勾
   - `practice/`：多加练习，路径和 `src/` 对应，一个结构一篇，按操作分节。用户第一次没写好的操作就记进来：写错的地方、变形题和提示；**不写答案**。语气直说「第一次写得不好，要复习」，不用委婉
   - `further-reading/`：拓展阅读，路径和 `src/` 对应，`src/data_structures/linear/stack.py` 对应 `docs/further-reading/data_structures/linear/stack.md`

@@ -37,6 +37,7 @@ src/
 tests/               测试
 docs/
   cheatsheet.md      常用操作速查
+  tricks.md          项目里用到的不常见技巧
   review.md          复习：第一次写得不好的操作、反复犯的错、变形练习进度
   further-reading/   拓展阅读
   practice/          多加练习：第一次没写好、要复习的
@@ -83,6 +84,7 @@ go/                  Go 部分：Go Tour 中文教程
 
 ## 文档
 
+- [不常见的技巧](docs/tricks.md)：项目里用到的 pre-commit 钩子、pytest 配置、Go 示例函数、无头 Chrome 截图等，以及踩过的坑。
 - [常用操作速查](docs/cheatsheet.md)：本仓库各 ADT 的操作和返回值，以及 list、dict、set、deque、heapq 的常用方法、复杂度和出错行为。
 - 拓展阅读：讲标准库或真实世界里的实现，并对比手写版本差在哪。一个数据结构一篇，路径和 `src/` 对应。
   - [栈 Stack](docs/further-reading/data_structures/linear/stack.md)：list 的动态数组实现
